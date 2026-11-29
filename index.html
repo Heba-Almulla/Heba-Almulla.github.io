@@ -275,17 +275,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
               <button onClick="{{ j.toggle }}" aria-expanded="{{ j.expanded }}" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">What I did <span aria-hidden="true" style="display:inline-block;transition:transform 200ms;transform:rotate({{ j.chev }}deg)">▾</span></button>
               <sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}">
                 <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
-                  <sc-for list="{{ j.points }}" as="pt" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:15px;line-height:1.55"><span style="margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)"></span><span>{{ pt }}</span></li></sc-for>
+                  <sc-for list="{{ j.points }}" as="pt" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:15px;line-height:1.55"><span style="margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)"></span><span>{{ pt.t }} <button onClick="{{ pt.open }}" style="display:inline;margin-left:2px;padding:0;border:0;background:transparent;color:var(--accent-text);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer" style-hover="color:var(--ink)">{{ pt.title }} ↗</button></span></li></sc-for>
                 </ul>
               </sc-if>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               <sc-for list="{{ j.skills }}" as="sk2" hint-placeholder-count="4"><span style="padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)">{{ sk2 }}</span></sc-for>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <sc-for list="{{ j.projLinks }}" as="pl" hint-placeholder-count="2">
-                <button onClick="{{ pl.open }}" style="padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ pl.title }} ↗</button>
-              </sc-for>
             </div>
           </article>
         </div>
@@ -565,15 +560,15 @@ class Component extends DCLogic {
   journey = [
     { id: 'savola', type: 'Work experience', title: 'Business Intelligence Specialist', org: 'Savola Foods · Tamheer Program', loc: 'Jeddah', date: '11/2025 – 05/2026',
       logo: 'assets/savola-logo.png', logoAlt: 'Savola Foods logo', color: 'oklch(0.72 0.15 135)',
-      story: 'Joined the Inbound Logistics team through the Tamheer program and built tools the team and its management used: a self-service Power Apps portal, plus Power BI dashboards for logistics performance and certificate validity.',
+      story: 'Joined the Inbound Logistics team through the Tamheer program, working closely with logistics stakeholders to turn their requirements into dashboard specifications and practical tools for the team and its management.',
       stats: [{ v: '3', l: 'solutions delivered' }, { v: '3+ yrs', l: 'of shipment data modeled' }, { v: '7', l: 'months on the team' }],
-      points: ['Built a self-service Power Apps portal with email-based access control, giving other departments and management direct access to shipment information.', 'Designed a unified data model covering three years of shipment records, with custom DAX measures for delays and performance.', 'Built a certificate-monitoring dashboard with a three-month expiry alert and direct links to renewal platforms.', 'Translated logistics stakeholders’ requirements into dashboard specifications and reporting insights.'],
+      points: [{ t: 'Self-service portal with email-based access control, giving other departments and management direct access to shipment information.', p: 'savola-app' }, { t: 'Unified data model covering three years of shipment records, with custom DAX measures for delays and performance.', p: 'savola-bi' }, { t: 'Certificate monitoring with a three-month expiry alert and direct links to renewal platforms.', p: 'savola-cert' }],
       skills: ['Power BI', 'DAX', 'Power Apps', 'Data Modeling', 'Excel'], p: ['savola-app', 'savola-bi', 'savola-cert'] },
     { id: 'emaar', type: 'Internship', title: 'BI & Analytics Intern', org: 'Emaar', loc: 'KAEC', date: '06/2024 – 08/2024',
       logo: 'assets/kaec-logo.png', logoAlt: 'King Abdullah Economic City (KAEC) logo', color: 'oklch(0.6 0.1 220)',
-      story: 'Worked on both sides of data at KAEC: retrieving external data and storing it in Hadoop HDFS on Linux, and building Power BI dashboards for KPIs and strategic initiatives.',
+      story: 'A three-month internship at King Abdullah Economic City where I worked on both sides of data: business intelligence and data engineering.',
       stats: [{ v: '2', l: 'Power BI dashboards' }, { v: '2', l: 'areas: BI & data engineering' }, { v: '3', l: 'months internship' }],
-      points: ['Designed Power BI dashboards to track departmental initiatives and year-to-date KPIs across departments.', 'Worked with Apache Hadoop HDFS in a Linux environment to manage and monitor distributed storage.', 'Retrieved external data through APIs and stored it in Hadoop HDFS for future analytics.', 'Installed and explored Apache NiFi for future data pipeline work.'],
+      points: [{ t: 'Power BI dashboards for departmental initiatives and year-to-date KPIs.', p: 'emaar-kpi' }, { t: 'External data retrieved through APIs and stored in Hadoop HDFS on Linux, plus hands-on exploration of Apache NiFi.', p: 'kaec' }],
       skills: ['Power BI', 'Apache Hadoop', 'Apache NiFi', 'Linux'], p: ['emaar-kpi', 'kaec'] }
   ];
 
@@ -712,7 +707,7 @@ class Component extends DCLogic {
 
     const journey = this.journey.map(j => {
       const isOpen = !!(st.xpOpen || {})[j.id];
-      return { ...j, projLinks: projLinks(j.p), open: isOpen, expanded: isOpen ? 'true' : 'false', chev: isOpen ? 180 : 0,
+      return { ...j, points: j.points.map(pt => ({ t: pt.t, title: projById(pt.p).title, open: open(pt.p) })), open: isOpen, expanded: isOpen ? 'true' : 'false', chev: isOpen ? 180 : 0,
         toggle: () => this.setState(x => ({ xpOpen: { ...(x.xpOpen || {}), [j.id]: !(x.xpOpen || {})[j.id] } })) };
     });
 
