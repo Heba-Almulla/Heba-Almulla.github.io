@@ -578,8 +578,8 @@ class Component extends DCLogic {
   certCats = [{ key: 'ai', label: 'AI & ML' }, { key: 'data', label: 'SQL & Data' }, { key: 'bi', label: 'Power BI' }, { key: 'cloud', label: 'Cloud' }, { key: 'pro', label: 'Industry Training' }];
 
   certs = [
-    { id: 'sda-agentic', logo: { img: 'assets/sda-mark.png', w: 30 }, cat: 'ai', title: 'Agentic AI Bootcamp', issuer: 'Saudi Digital Academy', date: '06/2026' },
-    { id: 'stanford-ml', logo: { mono: 'S', fg: '#8C1515' }, cat: 'ai', title: 'Machine Learning Specialization', issuer: 'Stanford Online · DeepLearning.AI', date: '01/2025' },
+    { id: 'sda-agentic', logo: [{ img: 'assets/sda-mark.png', w: 30 }, { img: 'assets/wcd-mark.png', w: 28, bg: '#0D1C2B' }], cat: 'ai', title: 'Agentic AI Bootcamp', issuer: 'Saudi Digital Academy · WeCloudData', date: '06/2026' },
+    { id: 'stanford-ml', logo: [{ mono: 'S', fg: '#ffffff', bg: '#8C1515', serif: true }, { img: 'assets/dlai-mark.png' }], cat: 'ai', title: 'Machine Learning Specialization', issuer: 'Stanford Online · DeepLearning.AI', date: '01/2025' },
     { id: 'udacity-genai', logo: { si: 'udacity' }, cat: 'ai', title: 'Foundation of Generative AI', issuer: 'Udacity', date: '01/2025' },
     { id: 'kaust-ai', logo: { img: 'assets/kaust-mark.png' }, cat: 'ai', title: 'Artificial Intelligence Course', issuer: 'KAUST Academy', date: '' },
     { id: 'udemy-py', logo: { si: 'udemy' }, cat: 'ai', title: 'Python for Data Science and Machine Learning Bootcamp', issuer: 'Udemy', date: '' },
@@ -669,12 +669,14 @@ class Component extends DCLogic {
   }
 
   certLogo(c) {
-    const h = React.createElement, L = c.logo || {};
+    const h = React.createElement;
+    if (Array.isArray(c.logo)) return h('span', { style: { display: 'flex', gap: 6, flex: 'none' } }, c.logo.map((l, i) => h(React.Fragment, { key: i }, this.certLogo({ ...c, logo: l }))));
+    const L = c.logo || {};
     const tile = (bg, child) => h('span', { 'aria-hidden': 'true', style: { flex: 'none', width: 36, height: 36, borderRadius: 9, display: 'grid', placeItems: 'center', background: bg, border: '1px solid var(--line)', overflow: 'hidden' } }, child);
     if (L.si && this.certLogos[L.si]) { const d = this.certLogos[L.si]; return tile(d.bg, h('svg', { viewBox: '0 0 24 24', width: 20, height: 20, fill: d.fg, focusable: 'false' }, h('path', { d: d.d }))); }
-    if (L.img) return tile('#ffffff', h('img', { src: L.img, alt: '', style: L.w ? { width: L.w, height: 'auto', display: 'block' } : { width: 24, height: 24, objectFit: 'contain', display: 'block' } }));
+    if (L.img) return tile(L.bg || '#ffffff', h('img', { src: L.img, alt: '', style: L.w ? { width: L.w, height: 'auto', display: 'block' } : { width: 24, height: 24, objectFit: 'contain', display: 'block' } }));
     const txt = L.mono || (c.issuer || '?').slice(0, 1);
-    return tile('var(--accent-soft)', h('span', { style: { fontFamily: "'JetBrains Mono',monospace", fontWeight: 600, fontSize: txt.length > 2 ? 10.5 : 15, letterSpacing: '0.02em', color: L.fg || 'var(--accent-text)' } }, txt));
+    return tile(L.bg || 'var(--accent-soft)', h('span', { style: { fontFamily: L.serif ? "Georgia,'Times New Roman',serif" : "'JetBrains Mono',monospace", fontWeight: L.serif ? 700 : 600, fontSize: L.serif ? 20 : txt.length > 2 ? 10.5 : 15, letterSpacing: '0.02em', color: L.fg || 'var(--accent-text)' } }, txt));
   }
 
   waves() {
