@@ -578,10 +578,10 @@ class Component extends DCLogic {
   certCats = [{ key: 'ai', label: 'AI & ML' }, { key: 'data', label: 'SQL & Data' }, { key: 'bi', label: 'Power BI' }, { key: 'cloud', label: 'Cloud' }, { key: 'pro', label: 'Industry Training' }];
 
   certs = [
-    { id: 'sda-agentic', logo: { mono: 'SDA' }, cat: 'ai', title: 'Agentic AI Bootcamp', issuer: 'Saudi Digital Academy', date: '06/2026' },
+    { id: 'sda-agentic', logo: { img: 'assets/sda-mark.png', w: 30 }, cat: 'ai', title: 'Agentic AI Bootcamp', issuer: 'Saudi Digital Academy', date: '06/2026' },
     { id: 'stanford-ml', logo: { mono: 'S', fg: '#8C1515' }, cat: 'ai', title: 'Machine Learning Specialization', issuer: 'Stanford Online · DeepLearning.AI', date: '01/2025' },
     { id: 'udacity-genai', logo: { si: 'udacity' }, cat: 'ai', title: 'Foundation of Generative AI', issuer: 'Udacity', date: '01/2025' },
-    { id: 'kaust-ai', logo: { mono: 'K' }, cat: 'ai', title: 'Artificial Intelligence Course', issuer: 'KAUST Academy', date: '' },
+    { id: 'kaust-ai', logo: { img: 'assets/kaust-mark.png' }, cat: 'ai', title: 'Artificial Intelligence Course', issuer: 'KAUST Academy', date: '' },
     { id: 'udemy-py', logo: { si: 'udemy' }, cat: 'ai', title: 'Python for Data Science and Machine Learning Bootcamp', issuer: 'Udemy', date: '' },
     { id: 'dc-isql', logo: { si: 'datacamp' }, cat: 'data', title: 'Intermediate SQL', issuer: 'DataCamp', date: '02/2025' },
     { id: 'dc-join', logo: { si: 'datacamp' }, cat: 'data', title: 'Joining Data in SQL', issuer: 'DataCamp', date: '' },
@@ -672,7 +672,7 @@ class Component extends DCLogic {
     const h = React.createElement, L = c.logo || {};
     const tile = (bg, child) => h('span', { 'aria-hidden': 'true', style: { flex: 'none', width: 36, height: 36, borderRadius: 9, display: 'grid', placeItems: 'center', background: bg, border: '1px solid var(--line)', overflow: 'hidden' } }, child);
     if (L.si && this.certLogos[L.si]) { const d = this.certLogos[L.si]; return tile(d.bg, h('svg', { viewBox: '0 0 24 24', width: 20, height: 20, fill: d.fg, focusable: 'false' }, h('path', { d: d.d }))); }
-    if (L.img) return tile('#ffffff', h('img', { src: L.img, alt: '', style: { width: 24, height: 24, objectFit: 'contain', display: 'block' } }));
+    if (L.img) return tile('#ffffff', h('img', { src: L.img, alt: '', style: L.w ? { width: L.w, height: 'auto', display: 'block' } : { width: 24, height: 24, objectFit: 'contain', display: 'block' } }));
     const txt = L.mono || (c.issuer || '?').slice(0, 1);
     return tile('var(--accent-soft)', h('span', { style: { fontFamily: "'JetBrains Mono',monospace", fontWeight: 600, fontSize: txt.length > 2 ? 10.5 : 15, letterSpacing: '0.02em', color: L.fg || 'var(--accent-text)' } }, txt));
   }
