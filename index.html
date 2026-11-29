@@ -23,6 +23,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
+.xp-row{display:grid;grid-template-columns:150px 34px minmax(0,1fr);gap:0 18px}
+.xp-date{padding-top:30px;text-align:right}
+.xp-rail{position:relative;display:flex;justify-content:center}
+.xp-rail::before{content:"";position:absolute;top:0;bottom:-24px;width:2px;background:var(--line)}
+.xp-row:last-child .xp-rail::before{bottom:auto;height:42px}
+.xp-dot{position:relative;margin-top:30px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.xp-card{transition:transform 220ms ease,box-shadow 220ms ease,border-color 220ms ease}
+.xp-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px oklch(0.24 0.04 260 / 0.10);border-color:var(--accent)}
+.xp-mdate{display:none}
+@media (max-width:760px){.xp-row{grid-template-columns:22px minmax(0,1fr);gap:0 14px}.xp-date{display:none}.xp-mdate{display:block}.xp-dot{margin-top:28px;width:14px;height:14px}}
+@media (prefers-reduced-motion:reduce){.xp-card{transition:none}.xp-card:hover{transform:none}}
 @media (max-width:980px){[data-navlinks],[data-navcv]{display:none!important}[data-navtoggle]{display:inline-flex!important}}
 @media (min-width:981px){[data-navpanel]{display:none!important}}
 @keyframes heroIn{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -234,25 +245,50 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px)">
     <div data-reveal style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px">05 — Experience</div>
     <h2 data-reveal style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-0.015em;margin:0 0 40px">Experience</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px">
+    <div style="display:flex;flex-direction:column;gap:24px">
       <sc-for list="{{ journey }}" as="j" hint-placeholder-count="2">
-        <article data-reveal style="display:flex;flex-direction:column;gap:12px;padding:clamp(22px,3vw,32px);border-radius:var(--r);border:1px solid var(--line);background:var(--bg)">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text)">{{ j.type }} · {{ j.date }}</div>
-          <div>
-            <h3 style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(26px,2.6vw,32px);line-height:1.1;margin:0 0 6px">{{ j.title }}</h3>
-            <div style="font-size:15px;color:var(--muted)">{{ j.org }} · {{ j.loc }}</div>
+        <div class="xp-row">
+          <div class="xp-date">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);font-weight:500">{{ j.date }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text);margin-top:4px">{{ j.type }}</div>
           </div>
-          <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">{{ j.story }}</p>
-          <div style="padding:12px 14px;border-radius:var(--r);background:var(--accent-soft);font-size:15px;font-weight:600;line-height:1.45">{{ j.highlight }}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <sc-for list="{{ j.skills }}" as="sk2" hint-placeholder-count="4"><span style="padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)">{{ sk2 }}</span></sc-for>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
-            <sc-for list="{{ j.projLinks }}" as="pl" hint-placeholder-count="2">
-              <button onClick="{{ pl.open }}" style="padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ pl.title }} ↗</button>
-            </sc-for>
-          </div>
-        </article>
+          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
+          <article data-reveal class="xp-card" style="min-width:0;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,3vw,30px);border-radius:var(--r);border:1px solid var(--line);border-top:3px solid {{ j.color }};background:var(--bg)">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px">
+              <img src="{{ j.logo }}" alt="{{ j.logoAlt }}" style="display:block;height:44px;width:auto;max-width:100%;object-fit:contain">
+              <div class="xp-mdate" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-text)">{{ j.type }} · {{ j.date }}</div>
+            </div>
+            <div>
+              <h3 style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(26px,2.6vw,32px);line-height:1.1;margin:0 0 6px">{{ j.title }}</h3>
+              <div style="font-size:15px;color:var(--muted)">{{ j.org }} · {{ j.loc }}</div>
+            </div>
+            <p style="margin:0;font-size:16px;line-height:1.6;max-width:68ch;text-wrap:pretty">{{ j.story }}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ j.stats }}" as="st" hint-placeholder-count="3">
+                <div style="min-width:0;padding:12px clamp(10px,2vw,14px);border-radius:var(--r);background:var(--accent-soft)">
+                  <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(22px,2.4vw,28px);line-height:1;color:var(--ink)">{{ st.v }}</div>
+                  <div style="font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:4px;overflow-wrap:anywhere">{{ st.l }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div>
+              <button onClick="{{ j.toggle }}" aria-expanded="{{ j.expanded }}" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">What I did <span aria-hidden="true" style="display:inline-block;transition:transform 200ms;transform:rotate({{ j.chev }}deg)">▾</span></button>
+              <sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}">
+                <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ j.points }}" as="pt" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:15px;line-height:1.55"><span style="margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)"></span><span>{{ pt }}</span></li></sc-for>
+                </ul>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ j.skills }}" as="sk2" hint-placeholder-count="4"><span style="padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)">{{ sk2 }}</span></sc-for>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ j.projLinks }}" as="pl" hint-placeholder-count="2">
+                <button onClick="{{ pl.open }}" style="padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ pl.title }} ↗</button>
+              </sc-for>
+            </div>
+          </article>
+        </div>
       </sc-for>
     </div>
   </div>
@@ -528,12 +564,16 @@ class Component extends DCLogic {
 
   journey = [
     { id: 'savola', type: 'Work experience', title: 'Business Intelligence Specialist', org: 'Savola Foods · Tamheer Program', loc: 'Jeddah', date: '11/2025 – 05/2026',
+      logo: 'assets/savola-logo.png', logoAlt: 'Savola Foods logo', color: 'oklch(0.72 0.15 135)',
       story: 'Joined the Inbound Logistics team through the Tamheer program and built tools the team and its management used: a self-service Power Apps portal, plus Power BI dashboards for logistics performance and certificate validity.',
-      highlight: 'Delivered 3 solutions: one self-service portal and two Power BI dashboards',
+      stats: [{ v: '3', l: 'solutions delivered' }, { v: '3+ yrs', l: 'of shipment data modeled' }, { v: '7', l: 'months on the team' }],
+      points: ['Built a self-service Power Apps portal with email-based access control, giving other departments and management direct access to shipment information.', 'Designed a unified data model covering three years of shipment records, with custom DAX measures for delays and performance.', 'Built a certificate-monitoring dashboard with a three-month expiry alert and direct links to renewal platforms.', 'Translated logistics stakeholders’ requirements into dashboard specifications and reporting insights.'],
       skills: ['Power BI', 'DAX', 'Power Apps', 'Data Modeling', 'Excel'], p: ['savola-app', 'savola-bi', 'savola-cert'] },
     { id: 'emaar', type: 'Internship', title: 'BI & Analytics Intern', org: 'Emaar', loc: 'KAEC', date: '06/2024 – 08/2024',
+      logo: 'assets/kaec-logo.png', logoAlt: 'King Abdullah Economic City (KAEC) logo', color: 'oklch(0.6 0.1 220)',
       story: 'Worked on both sides of data at KAEC: collecting data from APIs and the KAEC website into Hadoop HDFS on Linux, and building Power BI dashboards for KPIs and strategic initiatives.',
-      highlight: 'Worked across both data engineering and business intelligence in one internship',
+      stats: [{ v: '2', l: 'Power BI dashboards' }, { v: '2', l: 'data sources stored in HDFS' }, { v: '3', l: 'months internship' }],
+      points: ['Designed Power BI dashboards to track departmental initiatives and year-to-date KPIs across departments.', 'Worked with Apache Hadoop HDFS in a Linux environment to manage and monitor distributed storage.', 'Retrieved data from social media APIs and KAEC’s SOAP-based website, and stored it in HDFS.', 'Installed and explored Apache NiFi for future data pipeline work.'],
       skills: ['Power BI', 'Apache Hadoop', 'Apache NiFi', 'Linux'], p: ['emaar-kpi', 'kaec'] }
   ];
 
@@ -670,7 +710,11 @@ class Component extends DCLogic {
     const skRaw = this.skills.find(s => s.name === st.skSel) || this.skills[0];
     const sk = { ...skRaw, iconLg: this.icon(skRaw.name, 24), catLabel: this.skillCats.find(c => c.key === skRaw.cat).label, projLinks: projLinks(skRaw.p), certs: skRaw.c, hasLinks: skRaw.p.length + skRaw.c.length > 0 };
 
-    const journey = this.journey.map(j => ({ ...j, projLinks: projLinks(j.p) }));
+    const journey = this.journey.map(j => {
+      const isOpen = !!(st.xpOpen || {})[j.id];
+      return { ...j, projLinks: projLinks(j.p), open: isOpen, expanded: isOpen ? 'true' : 'false', chev: isOpen ? 180 : 0,
+        toggle: () => this.setState(x => ({ xpOpen: { ...(x.xpOpen || {}), [j.id]: !(x.xpOpen || {})[j.id] } })) };
+    });
 
     const fc = this.filteredCerts();
     const cFilters = [{ key: 'all', label: 'All' }, ...this.certCats].map(c => ({ label: c.label, count: c.key === 'all' ? this.certs.length : this.certs.filter(x => x.cat === c.key).length,
