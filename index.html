@@ -293,16 +293,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <section id="achievements" style="scroll-margin-top:64px">
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px)">
     <div data-reveal style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px">06 — Achievements</div>
-    <h2 data-reveal style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-0.015em;margin:0 0 40px">Awards &amp; certificates</h2>
-    <div data-reveal style="display:flex;flex-wrap:wrap;gap:28px;padding:clamp(28px,4vw,44px);border-radius:var(--r);background:var(--hero-bg);color:var(--hero-ink);margin-bottom:56px;align-items:center">
-      <div style="flex:0 0 auto;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(72px,9vw,120px);line-height:0.9;color:var(--hero-accent)">1st</div>
-      <div style="flex:1 1 360px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:8px">First Place Winner</div>
-        <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:8px">OBSER: Bidirectional Translation of Braille &amp; Arabic</div>
-        <div style="font-size:15px;color:var(--hero-muted)">Data Science Department, Innovation and Entrepreneurship Forum, University of Jeddah</div>
-      </div>
-      <button onClick="{{ openObser }}" style="padding:12px 20px;border-radius:var(--r);border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);font:inherit;font-weight:600;cursor:pointer" style-hover="background:var(--hero-line)">View project →</button>
-    </div>
+    <h2 data-reveal style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-0.015em;margin:0 0 40px">Certificates &amp; awards</h2>
     <div data-reveal style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px">
       <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:28px">Certificates</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -325,6 +316,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
         <button onClick="{{ toggleCerts }}" style="padding:12px 22px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ certToggleLabel }}</button>
       </div>
     </sc-if>
+    <div data-reveal style="display:flex;flex-wrap:wrap;gap:28px;padding:clamp(28px,4vw,44px);border-radius:var(--r);background:var(--hero-bg);color:var(--hero-ink);margin-top:56px;align-items:center">
+      <div style="flex:0 0 auto;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(72px,9vw,120px);line-height:0.9;color:var(--hero-accent)">1st</div>
+      <div style="flex:1 1 360px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:8px">First Place Winner</div>
+        <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:8px">OBSER: Bidirectional Translation of Braille &amp; Arabic</div>
+        <div style="font-size:15px;color:var(--hero-muted)">Data Science Department, Innovation and Entrepreneurship Forum, University of Jeddah</div>
+      </div>
+      <button onClick="{{ openObser }}" style="padding:12px 20px;border-radius:var(--r);border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);font:inherit;font-weight:600;cursor:pointer" style-hover="background:var(--hero-line)">View project →</button>
+    </div>
   </div>
 </section>
 
