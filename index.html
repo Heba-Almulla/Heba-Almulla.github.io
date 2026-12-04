@@ -23,6 +23,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
+.dm .hb,.dm .sb{transform-box:fill-box;transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.dm .vb{transform-box:fill-box;transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.dm .ds{transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)}
+.dm .trow{transition:opacity .4s}
+@keyframes dmrip{0%{opacity:.55;transform:scale(.2)}100%{opacity:0;transform:scale(1.4)}}
+.dm .rip{transform-box:fill-box;transform-origin:center}.dm .rip.go{animation:dmrip .5s ease-out}
+@media (prefers-reduced-motion:reduce){.dm *{transition:none!important;animation:none!important}}
 .rec-q{animation:recIn 420ms ease}
 @keyframes recIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rec-q{animation:none}}
@@ -144,11 +151,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
         <article data-reveal style="display:flex;flex-direction:column;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);overflow:hidden">
           <sc-if value="{{ p.hasShot }}" hint-placeholder-val="{{ true }}">
             <div style="position:relative;aspect-ratio:16/9;background:var(--accent-soft)">
-              <image-slot id="shot-{{ p.id }}" shape="rect" fit="contain" placeholder="Project screenshot" style="width:100%;height:100%"></image-slot>
+              <sc-if value="{{ p.hasDemo }}" hint-placeholder-val="{{ false }}">{{ p.demoEl }}<span style="position:absolute;right:8px;{{ p.tagPos }};max-width:calc(100% - 16px);padding:2px 8px;border-radius:999px;background:oklch(0.22 0.03 260 / 0.78);color:oklch(0.98 0 0);font-size:10.5px;line-height:1.35;pointer-events:none">{{ p.demoTag }}</span></sc-if>
+              <sc-if value="{{ p.noDemo }}" hint-placeholder-val="{{ true }}"><image-slot id="shot-{{ p.id }}" shape="rect" fit="contain" placeholder="Project screenshot" style="width:100%;height:100%"></image-slot></sc-if>
               <sc-if value="{{ p.hasVideo }}" hint-placeholder-val="{{ false }}">
                 <span style="position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11.5px;font-weight:600;line-height:1.35;pointer-events:none">▶ Demo video inside</span>
               </sc-if>
-              <sc-if value="{{ p.isSensitive }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ p.sensTag }}" hint-placeholder-val="{{ false }}">
                 <span style="position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);padding:4px 10px;border-radius:999px;background:oklch(0.22 0.03 260 / 0.85);color:oklch(0.98 0 0);font-size:11.5px;line-height:1.35;pointer-events:none">No screenshot · sensitive data</span>
               </sc-if>
             </div>
@@ -478,19 +486,19 @@ class Component extends DCLogic {
       approach: ['Designed a multi-agent AI architecture combining Strategist and Critic agents to generate and evaluate GTM strategies.', 'Implemented a hybrid RAG pipeline using semantic search and BM25 with LangChain and ChromaDB to retrieve relevant business knowledge and ground generated recommendations.'],
       outcome: 'Delivered an AI-powered platform that transforms product information and business knowledge into structured GTM strategies, including customer personas, competitor analysis, positioning, localization insights, marketing channels, launch roadmaps, and content recommendations.',
       stack: ['Python', 'LangChain', 'ChromaDB', 'RAG', 'Agentic AI'] },
-    { id: 'savola-app', f: 'bi', cat: 'Power Apps · Excel Integration · Access Control', title: 'Inbound Logistics Portal', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
+    { id: 'savola-app', demo: 'portal', demoTag: 'Data masked', demoLabel: 'Walkthrough of the Inbound Logistics Portal: home, services, vessel ETA and insurance screens, with data masked', f: 'bi', cat: 'Power Apps · Excel Integration · Access Control', title: 'Inbound Logistics Portal', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
       summary: 'A centralized self-service Power Apps portal that gives other departments and management direct access to shipment information.',
       challenge: 'The Inbound Logistics team handled daily information-sharing needs from other departments and management regarding shipment details, arrival schedules, and operational updates. Providing access to this information manually required time and effort from the team.',
       approach: ['Developed a centralized Power Apps portal with two dedicated sections: one for the Inbound Logistics team and another for external departments and management.', 'Implemented email-based access control to restrict the internal section to authorized Inbound Logistics team members, protecting internal information and updates.', 'Designed the external section to provide departments and management with access to relevant shipment information and approved updates.', 'Connected the application to Excel as its data source, enabling information to update automatically whenever the source Excel sheet is updated.'],
       outcome: 'Delivered a centralized self-service portal that improved access to shipment information, reduced the time and manual effort required from the Inbound Logistics team to share updates, and streamlined information access for multiple departments and management while maintaining controlled access to internal data.',
       stack: ['Power Apps', 'Excel', 'Access control'] },
-    { id: 'savola-bi', f: 'bi', sensitive: true, cat: 'Power BI · Data Modeling · Data Integration · DAX', title: 'Logistics Performance Dashboard', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
+    { id: 'savola-bi', f: 'bi', sensitive: true, demo: 'oil', demoTag: 'Figures blurred', demoTop: true, demoLabel: 'Miniature of the Oil Shipment Report and Delays dashboard being filtered, with figures blurred', cat: 'Power BI · Data Modeling · Data Integration · DAX', title: 'Logistics Performance Dashboard', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
       summary: 'A master Power BI dashboard and data model for oil shipments, delays, and logistics performance.',
       challenge: 'Logistics data was distributed across multiple datasets and reporting files, making it difficult to establish a consolidated view of shipment activity, track operational performance, and analyze historical trends consistently.',
       approach: ['Integrated multiple data sources, addressing data inconsistencies and relationship challenges through extensive data cleaning, preparation, and transformation.', 'Designed a unified data model to connect shipment records and consolidate historical data covering three years of operations.', 'Developed a master Power BI dashboard to monitor the shipment lifecycle, including shipment status, delays, suppliers, costs, quantities, and delivery progress.', 'Created custom DAX measures to calculate delay indicators, delay percentages, and additional operational performance metrics.'],
       outcome: 'Delivered a centralized dashboard providing the Inbound Logistics team and management with a comprehensive view of shipment activity and operational performance across three years. Enabled more consistent shipment tracking, delay analysis, cost monitoring, and data-driven operational insights.',
       stack: ['Power BI', 'DAX', 'Data modeling', 'Excel'] },
-    { id: 'savola-cert', f: 'bi', sensitive: true, cat: 'Power BI · Certificate Tracking · Expiry Monitoring', title: 'Certificates Validity Dashboard', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
+    { id: 'savola-cert', f: 'bi', sensitive: true, demo: 'certs', demoTag: 'Names masked', demoLabel: 'Miniature of the Certificates Validity Dashboard filtered to certificates expiring soon, with names masked', cat: 'Power BI · Certificate Tracking · Expiry Monitoring', title: 'Certificates Validity Dashboard', org: 'Savola Foods', date: '11/2025 – 05/2026', role: 'Business Intelligence Specialist',
       summary: 'A monitoring dashboard that tracks which certificates need to be issued or renewed, and alerts the team three months before they expire.',
       challenge: 'The Inbound Logistics team managed a large number of certificates with different validity and renewal requirements. Keeping track of their status, identifying upcoming expirations, and ensuring timely renewal required continuous monitoring.',
       approach: ['Developed a centralized Power BI dashboard to track certificates across two categories: continuous certificates requiring renewal and one-time certificates requiring new issuance upon expiration.', 'Organized certificate records by status, highlighting renewed, active, soon-to-expire, and expired certificates.', 'Implemented a three-month advance alert to help the team identify continuous certificates approaching expiration and initiate renewal in time.', 'Included direct links to certificate registration and renewal platforms, simplifying access to the required services.', 'Designed the dashboard to support certificate monitoring by both the Inbound Logistics team and its management.'],
@@ -702,6 +710,221 @@ class Component extends DCLogic {
       layer('w1', 26, 0.045, 40, '68%', false), layer('w2', 34, 0.055, 28, '50%', true), layer('w3', 22, 0.07, 19, '32%', false));
   }
 
+  buildDemo(kind, svg) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const F = "font-family='DM Sans,system-ui,sans-serif'";
+  const SK = '#d3d9e1';
+  const blurDef = id => `<filter id="${id}" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.5"/></filter>`;
+  const sk = (x, y, w, h = 5, c = SK) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
+  const txt = (x, y, s, size, o = '') => `<text x="${x}" y="${y}" font-size="${size}" ${F} ${o}>${s}</text>`;
+  const CURSOR = `<g class="cur" style="opacity:0"><circle class="rip" r="14" fill="#2b6fd6" opacity="0"/><path d="M0 0L0 17L4.6 13.2L7.6 20.2L10.2 19.1L7.3 12.2L13 12.2Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" transform="scale(1.5)"/></g>`;
+
+  /* A tiny timeline player: cursor keyframes [t, x, y] (it glides between them) + events [t, fn]. */
+  function player(svg, dur, keys, events, reset) {
+    const cur = svg.querySelector('.cur'), rip = svg.querySelector('.rip');
+    if (REDUCE) { reset(); return () => {}; }
+    cur.style.opacity = 1;
+    const ease = u => u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+    let clock = 0, prev = null, last = -1, raf = 0, vis = false, alive = true;
+    const click = () => { rip.classList.remove('go'); void rip.getBBox(); rip.classList.add('go'); };
+    function tick(now) {
+      raf = 0;
+      if (!alive || !vis) { prev = null; return; }
+      if (prev !== null) clock += Math.min(0.1, (now - prev) / 1000);
+      prev = now;
+      const t = clock % dur;
+      if (t < last) reset();
+      events.forEach(([et, fn]) => { if (et > last && et <= t) fn === 'click' ? click() : fn(); });
+      last = t;
+      let k = 0; while (k < keys.length - 1 && keys[k + 1][0] <= t) k++;
+      const a = keys[k], b = keys[k + 1] || a;
+      const u = b === a ? 0 : Math.min(1, (t - a[0]) / (b[0] - a[0]));
+      const e = ease(u);
+      cur.setAttribute('transform', `translate(${(a[1] + (b[1] - a[1]) * e).toFixed(1)} ${(a[2] + (b[2] - a[2]) * e).toFixed(1)})`);
+      raf = requestAnimationFrame(tick);
+    }
+    const io = new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !raf && alive) raf = requestAnimationFrame(tick); }, { threshold: 0.15 });
+    io.observe(svg);
+    reset();
+    return () => { alive = false; io.disconnect(); cancelAnimationFrame(raf); };
+  }
+  const $ = (svg, q) => svg.querySelector(q), $$ = (svg, q) => [...svg.querySelectorAll(q)];
+  const scaleX = (el, f) => el.style.transform = `scaleX(${f})`;
+  const scaleY = (el, f) => el.style.transform = `scaleY(${f})`;
+
+  /* ---------- Oil Shipment Report & Delays ---------- */
+  if (kind === 'oil') {
+    let s = `<defs>${blurDef('dmb1')}</defs><rect width="640" height="360" fill="#E9F1FB"/><rect x="5" y="5" width="630" height="350" fill="none" stroke="#7a8796" stroke-dasharray="2 3"/>`;
+    s += `<rect x="12" y="10" width="616" height="34" rx="6" fill="#F5F9FE" stroke="#c9d6e6"/>` + txt(320, 33, 'Oil Shipment Report &amp; Delays', 17, "font-weight='700' text-anchor='middle' fill='#1b1f27'");
+    const kfill = ['#fff', '#F59C9C', '#A9EE96', '#fff', '#fff', '#fff', '#fff'];
+    const kv = [['', '8.4M', '3.1M', '2480', '946.2M', '2.7M', '1180.00'], ['', '5.2M', '1.9M', '1310', '512.6M', '1.4M', '1095.40'], ['', '0.0M', '3.1M', '870', '388.1M', '0.9M', '1210.75']];
+    for (let i = 0; i < 7; i++) {
+      const x = 20 + i * 81;
+      s += `<rect x="${x}" y="52" width="74" height="44" rx="8" fill="#EEF4FB" stroke="#c6d4e5"/>` + sk(x + 16, 58, 42, 4, '#9aa6b5');
+      s += `<rect x="${x + 9}" y="68" width="56" height="20" rx="2" fill="${kfill[i]}" stroke="#c9d3df"/>`;
+      s += i === 0 ? txt(x + 37, 83, 'Bulk', 11, "font-weight='600' text-anchor='middle' fill='#222'") : txt(x + 37, 83, kv[0][i], 11, `class="kv" data-i="${i}" font-weight='700' text-anchor='middle' fill='#222' filter='url(#dmb1)'`);
+    }
+    s += `<rect x="20" y="104" width="88" height="96" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(26, 110, 34, 4, '#5b6573') + sk(66, 110, 14, 4, '#5b6573') + sk(86, 110, 16, 4, '#5b6573');
+    for (let r = 0; r < 9; r++) s += `<g class="trow">${sk(26, 120 + r * 8.6, 30 + (r * 7) % 14, 3.4) + sk(66, 120 + r * 8.6, 14, 3.4) + sk(86, 120 + r * 8.6, 14, 3.4)}</g>`;
+    const cols = ['#E25BB3', '#62DD7E', '#A13EDB', '#E0BE3A'];
+    for (let c = 0; c < 4; c++) {
+      const x = 114 + c * 113;
+      s += `<rect x="${x}" y="104" width="107" height="96" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(x + 28, 110, 52, 4, '#5b6573');
+      for (let k = 0; k < 8; k++) s += sk(x + 6, 120 + k * 9, 22, 3.2) + `<rect class="hb" x="${x + 32}" y="${119 + k * 9}" width="70" height="6" fill="${cols[c]}"/>`;
+    }
+    // slicers, labelled like the real report: 0 dropdown, 1 items, 2 operation unit, 3 year, 4 payment status
+    const SX = 568, SW = 64;
+    const box = (k, h, label) => `<rect x="${SX}" y="${104 + k * 50}" width="${SW}" height="${h}" rx="6" fill="#fff" stroke="#d3dce8"/>` + (label ? txt(SX + SW / 2, 112 + k * 50, label, 7.5, "text-anchor='middle' font-weight='600' fill='#333'") : '');
+    const drop = (y) => `<rect x="${SX + 6}" y="${y}" width="${SW - 12}" height="13" rx="2" fill="#fff" stroke="#b9c2cf"/>` + txt(SX + 10, y + 9.5, 'All', 7, "fill='#444'") + `<path d="M${SX + SW - 14} ${y + 5}l3 3 3-3" fill="none" stroke="#666" stroke-width="1"/>`;
+    const btn = (cls, x, y, w, h, l) => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#fff" stroke="#9aa6b5"/>` + txt(x + w / 2, y + h - 2.4, l, 6.4, "text-anchor='middle' fill='#222'") + `</g>`;
+    s += box(0, 44, '') + drop(119);
+    s += box(1, 44, 'Items') + drop(171);
+    s += box(2, 44, 'Operation Unit') + btn('ou', SX + 6, 222, 25, 18, 'AIC') + btn('ou', SX + 33, 222, 25, 18, 'IFI');
+    s += box(3, 44, 'Year') + ['2024', '2025', '2026'].map((l, i) => btn('yb', SX + 8, 266 + i * 10.5, SW - 16, 9, l)).join('');
+    s += box(4, 46, 'Payment Status') + ['Not Paid', 'Paid', 'Under Process'].map((l, i) => btn('pb', SX + 8, 316 + i * 10.5, SW - 16, 9, l)).join('');
+    // donut
+    s += `<rect x="20" y="206" width="104" height="142" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(36, 213, 70, 4, '#5b6573');
+    ['#3ED05A', '#D9343F', '#E66A2C'].forEach(c => { s += `<circle class="ds" cx="72" cy="282" r="30" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="0 999" transform="rotate(-90 72 282)"/>`; });
+    // delay columns
+    s += `<rect x="130" y="206" width="250" height="142" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(170, 213, 170, 4, '#5b6573');
+    const dc = ['#1E8FF0', '#1E8FF0', '#D63FB0', '#E8742F', '#1D2C9E', '#1D2C9E', '#86139A', '#1D2C9E', '#86139A', '#86139A'];
+    dc.forEach((c, k) => { const x = 140 + k * 23.5; s += `<rect class="vb" x="${x}" y="226" width="17" height="104" fill="${c}"/>` + sk(x + 1, 335, 15, 3); });
+    s += `<g class="tip" style="opacity:0;transition:opacity .25s"><rect x="172" y="232" width="78" height="40" rx="3" fill="#fff" stroke="#9aa6b5"/>${sk(178, 240, 40, 4, '#7b8592') + sk(178, 250, 56, 4) + sk(178, 260, 30, 4)}</g>`;
+    // sum delays
+    s += `<rect x="386" y="206" width="176" height="142" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(450, 213, 50, 4, '#5b6573');
+    ['#E8742F', '#86139A', '#1E8FF0', '#1D2C9E', '#D63FB0'].forEach((c, k) => { s += sk(394, 234 + k * 22, 26, 3.4) + `<rect class="sb" x="424" y="${228 + k * 22}" width="130" height="15" fill="${c}"/>`; });
+    svg.innerHTML = s + CURSOR;
+
+    const hb = $$(svg, '.hb'), vb = $$(svg, '.vb'), sb = $$(svg, '.sb'), ds = $$(svg, '.ds'), kvs = $$(svg, '.kv'), yb = $$(svg, '.yb'), pb = $$(svg, '.pb'), trows = $$(svg, '.trow');
+    const C = 2 * Math.PI * 30;
+    const H = [[72, 54, 22, 18, 16, 10, 7, 5], [40, 36, 30, 14, 12, 9, 6, 4], [64, 30, 18, 15, 9, 7, 5, 3]];
+    const V = [[100, 50, 27, 27, 23, 17, 13, 10, 7, 7], [60, 72, 18, 22, 30, 10, 8, 12, 5, 4], [44, 20, 30, 12, 9, 14, 6, 4, 6, 3]];
+    const S = [[150, 50, 27, 27, 27], [90, 70, 40, 22, 18], [60, 34, 46, 20, 14]];
+    const D = [[0.835, 0.16, 0.005], [0.7, 0.26, 0.04], [0.92, 0.07, 0.01]];
+    function setData(n) {
+      hb.forEach((el, i) => { const c = Math.floor(i / 8), k = i % 8; scaleX(el, Math.min(1, H[n][k] / 70 * (n === 0 ? 1 : [1, 0.8, 1.15, 0.9][c]))); });
+      vb.forEach((el, k) => scaleY(el, V[n][k] / 104));
+      sb.forEach((el, k) => scaleX(el, S[n][k] / 150));
+      let off = 0; ds.forEach((el, k) => { const p = D[n][k]; el.style.strokeDasharray = `${(p * C).toFixed(1)} ${C.toFixed(1)}`; el.setAttribute('transform', `rotate(${-90 + off * 360} 72 282)`); off += p; });
+      kvs.forEach(el => { el.textContent = kv[n][+el.dataset.i]; });
+      trows.forEach((el, r) => el.style.opacity = n === 0 || r < (n === 1 ? 6 : 4) ? 1 : 0.15);
+    }
+    const pick = (els, i) => els.forEach((g, k) => { g.querySelector('rect').setAttribute('fill', k === i ? '#2d3440' : '#fff'); g.querySelector('text').setAttribute('fill', k === i ? '#fff' : '#222'); });
+    function zero() { hb.concat(sb).forEach(el => scaleX(el, 0)); vb.forEach(el => scaleY(el, 0)); ds.forEach(el => el.style.strokeDasharray = `0 ${C}`); }
+    const reset = () => { pick(yb, -1); pick(pb, -1); $(svg, '.tip').style.opacity = 0; setData(0); };
+    zero(); requestAnimationFrame(() => requestAnimationFrame(reset));
+    return player(svg, 13, [[0, 470, 70], [0.8, 470, 70], [1.8, 600, 281], [2.6, 600, 281], [3.6, 163, 282], [5.4, 163, 282], [6.4, 600, 331], [7.4, 600, 331], [8.4, 380, 150], [9.6, 380, 150], [10.6, 600, 281], [11.4, 600, 281], [12.4, 470, 70], [13, 470, 70]],
+      [[1.85, 'click'], [1.95, () => { pick(yb, 1); setData(1); }], [3.7, () => $(svg, '.tip').style.opacity = 1], [5.4, () => $(svg, '.tip').style.opacity = 0],
+       [6.45, 'click'], [6.55, () => { pick(pb, 1); setData(2); }], [10.65, 'click'], [10.75, () => { pick(yb, -1); pick(pb, -1); setData(0); }]], reset);
+  }
+
+  /* ---------- Certificates Validity Dashboard ---------- */
+  if (kind === 'certs') {
+    let s = `<defs>${blurDef('dmb2')}</defs><rect width="640" height="360" fill="#fff"/>`;
+    s += txt(300, 30, 'Certificates Validity Dashboard', 18, "font-weight='800' text-anchor='middle' fill='#1b1f27'");
+    s += sk(536, 8, 40, 3, '#9aa3ae') + `<rect x="512" y="14" width="50" height="22" fill="#fff" stroke="#333"/><rect x="566" y="14" width="50" height="22" fill="#fff" stroke="#9aa3ae"/>` + txt(537, 29, 'Continuous', 7.5, "text-anchor='middle' font-weight='600'") + txt(591, 29, 'One Time', 7.5, "text-anchor='middle' font-weight='600'");
+    ['Business Unit', 'Category', 'Status', 'Authority name'].forEach((l, i) => { const x = 14 + i * 154; s += `<rect x="${x}" y="46" width="140" height="34" fill="#fff" stroke="#e3e6ea"/>` + txt(x + 8, 58, l, 8.5, "font-weight='600' fill='#222'") + `<rect x="${x + 6}" y="62" width="128" height="14" fill="#fff" stroke="#c9ced5"/>` + txt(x + 11, 73, 'All', 8, `fill='#444' ${i === 2 ? 'class="stv"' : ''}`) + `<path d="M${x + 122} 67l4 4 4-4" fill="none" stroke="#444" stroke-width="1.2"/>`; });
+    [['48', 'Total Certificates', '#A8C8F0', 't'], ['6', 'Expiring Soon', '#F3E07A', 'y'], ['17', 'Expired', '#F2A3A3', 'r'], ['25', 'Active', '#A6E3A6', 'g']].forEach(([v, l, b, k], i) => { const x = 20 + i * 154; s += `<g class="kc" data-k="${k}" style="transition:opacity .4s"><rect x="${x}" y="88" width="104" height="44" fill="#fff" stroke="${b}" stroke-width="1.5"/>` + txt(x + 52, 112, v, 17, `font-weight='700' text-anchor='middle' fill='#222' filter='url(#dmb2)'`) + txt(x + 52, 126, l, 8.5, "text-anchor='middle' fill='#444'") + `</g>`; });
+    s += `<rect x="6" y="140" width="312" height="120" fill="#fff" stroke="#e5e8ec"/>` + sk(110, 146, 110, 4, '#4d5560') + `<circle cx="120" cy="157" r="2.5" fill="#1EC31E"/><circle cx="150" cy="157" r="2.5" fill="#D10000"/><circle cx="180" cy="157" r="2.5" fill="#FFD200"/>`;
+    const order = [[[5, 'g'], [11, 'r']], [[2, 'r'], [9, 'g']], [[2, 'y'], [4, 'g'], [4, 'r']], [[1, 'y'], [4, 'g'], [2, 'r']], [[1, 'y'], [4, 'g']], [[1, 'r'], [4, 'g']]];
+    const colr = { g: '#1EC31E', r: '#D10000', y: '#FFD200' };
+    order.forEach((parts, k) => { const x = 30 + k * 46; let y = 244; let g = ''; parts.forEach(([n, c]) => { const h = n * 4.6; y -= h; g += `<rect class="sp" data-k="${c}" x="${x}" y="${y}" width="30" height="${h}" fill="${colr[c]}" style="transition:opacity .4s"/>`; }); s += `<g class="col" style="transform-box:fill-box;transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1) ${k * 0.07}s;transform:scaleY(0)">${g}</g>` + sk(x + 3, 250, 24, 3.4); });
+    s += `<rect x="326" y="140" width="306" height="120" fill="#fff" stroke="#e5e8ec"/>` + sk(420, 146, 120, 4, '#4d5560');
+    const C = 2 * Math.PI * 38; let off = 0;
+    [[0.5556, 'g'], [0.3704, 'r'], [0.074, 'y']].forEach(([p, c]) => { s += `<circle class="dn" data-k="${c}" data-p="${p}" cx="478" cy="206" r="38" fill="none" stroke="${colr[c]}" stroke-width="17" stroke-dasharray="0 ${C}" transform="rotate(${-90 + off * 360} 478 206)" style="transition:stroke-dasharray 1s cubic-bezier(.2,.7,.2,1),opacity .4s,stroke-width .4s"/>`; off += p; });
+    const hx = [8, 92, 178, 232, 300, 392, 452, 520], heads = ['Authority name', 'Certificate name', 'Status', 'End (G)', 'Item Description', 'Action', 'Renewing', 'DaysToExpire'];
+    heads.forEach((h, i) => { s += txt(hx[i] + 4, 278, h, 8, "font-weight='700' fill='#111'"); });
+    const rows = [['#F46464', 'Expired', 'r', '−410'], ['#F7DE6A', 'Expiring', 'y', '21'], ['#A6E57A', 'Active', 'g', '305'], ['#F7DE6A', 'Expiring', 'y', '34'], ['#A6E57A', 'Active', 'g', '198']];
+    rows.forEach(([col, st, k, d], r) => { const y = 284 + r * 15; s += `<g class="tr" data-k="${k}" style="transition:opacity .4s">` + (r % 2 ? `<rect x="6" y="${y}" width="628" height="15" fill="#f1f1f1"/>` : '') +
+      sk(12, y + 5, 60, 4) + sk(96, y + 5, 64, 4, '#b9c2cf') + `<rect x="178" y="${y + 1}" width="48" height="13" fill="${col}"/>` + txt(202, y + 11, st, 7.5, "text-anchor='middle' fill='#333'") + sk(236, y + 5, 40, 4) + sk(304, y + 5, 74, 4) + (k === 'r' ? sk(396, y + 5, 42, 4) : '') + (k !== 'r' ? sk(456, y + 5, 40, 4) : '') + txt(596, y + 11, d, 8, "text-anchor='end' fill='#333' filter='url(#dmb2)'") + `</g>`; });
+    s += `<rect class="rowhl" x="6" y="299" width="628" height="15" fill="none" stroke="#E0A800" stroke-width="2" style="opacity:0;transition:opacity .3s"/>`;
+    // the status dropdown list
+    s += `<g class="dd" style="opacity:0;transition:opacity .2s"><rect x="328" y="77" width="128" height="58" fill="#fff" stroke="#9aa3ae"/>` +
+      [['All', '#fff'], ['Active', '#1EC31E'], ['Expired', '#D10000'], ['Expiring Soon', '#FFD200']].map(([l, c], i) => `<rect class="opt" x="329" y="${78 + i * 14}" width="126" height="14" fill="#fff"/>` + (i ? `<circle cx="338" cy="${85 + i * 14}" r="3" fill="${c}"/>` : '') + txt(i ? 346 : 334, 88 + i * 14, l, 8, "fill='#222'")).join('') + `</g>`;
+    svg.innerHTML = s + CURSOR;
+
+    const cols = $$(svg, '.col'), dn = $$(svg, '.dn'), dd = $(svg, '.dd'), opts = $$(svg, '.opt'), stv = $(svg, '.stv'), hl = $(svg, '.rowhl');
+    function filter(k) {
+      stv.textContent = k ? 'Expiring Soon' : 'All';
+      $$(svg, '.kc').forEach(el => el.style.opacity = !k || el.dataset.k === k || el.dataset.k === 't' ? 1 : 0.3);
+      $$(svg, '.sp').forEach(el => el.style.opacity = !k || el.dataset.k === k ? 1 : 0.12);
+      dn.forEach(el => { el.style.opacity = !k || el.dataset.k === k ? 1 : 0.15; el.style.strokeWidth = k && el.dataset.k === k ? 22 : 17; });
+      $$(svg, '.tr').forEach(el => el.style.opacity = !k || el.dataset.k === k ? 1 : 0.15);
+    }
+    const open = v => { dd.style.opacity = v ? 1 : 0; opts.forEach(o => o.setAttribute('fill', '#fff')); };
+    const hover = i => opts.forEach((o, k) => o.setAttribute('fill', k === i ? '#E8EEF6' : '#fff'));
+    const reset = () => { open(false); filter(null); hl.style.opacity = 0; cols.forEach(c => c.style.transform = 'scaleY(1)'); dn.forEach(el => el.style.strokeDasharray = `${(+el.dataset.p * C).toFixed(1)} ${C.toFixed(1)}`); };
+    requestAnimationFrame(() => requestAnimationFrame(reset));
+    return player(svg, 12, [[0, 560, 210], [0.8, 560, 210], [1.8, 400, 70], [2.4, 400, 70], [3.1, 400, 127], [3.6, 400, 127], [4.8, 590, 307], [7.2, 590, 307], [8.2, 400, 70], [8.8, 400, 70], [9.4, 400, 85], [9.9, 400, 85], [11.2, 560, 210], [12, 560, 210]],
+      [[1.85, 'click'], [1.95, () => open(true)], [3.0, () => hover(3)], [3.15, 'click'], [3.3, () => { open(false); filter('y'); }], [4.85, () => hl.style.opacity = 1], [7.2, () => hl.style.opacity = 0],
+       [8.25, 'click'], [8.35, () => open(true)], [9.3, () => hover(0)], [9.45, 'click'], [9.6, () => { open(false); filter(null); }]], reset);
+  }
+
+  /* ---------- Inbound Logistics Portal ---------- */
+  if (kind === 'portal') {
+    const G = '#8BC540', DG = '#0E3B0E', BTN = '#6E6463';
+    const header = (title, home) => `<rect width="640" height="48" fill="${G}"/>` + txt(320, 32, title, 20, `font-weight='800' text-anchor='middle' fill='${DG}' letter-spacing='0.5'`) +
+      (home ? `<path d="M22 26l12-10 12 10M26 23v12h16V23" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>` : `<rect x="16" y="12" width="128" height="24" rx="2" fill="#C6E2A0"/>` + txt(24, 28, 'Welcome, Heba Almulla', 9.5, "font-weight='600' fill='#111'"));
+    const ship = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-34 6h68l-10 12h-48z" fill="#1E3F8F"/><path d="M-34 6h68l-2 3h-64z" fill="#2E66D0"/>` +
+      [['#F2B233', -26], ['#2E66D0', -16], ['#E84E3C', -6], ['#F2B233', 4], ['#2E66D0', 14]].map(([c, dx], i) => `<rect x="${dx}" y="${-4 - (i % 2) * 5}" width="9" height="${10 + (i % 2) * 5}" fill="${c}"/>`).join('') + `<rect x="22" y="-10" width="7" height="16" fill="#e9edf3"/></g>`;
+    const globe = (x, y) => `<g transform="translate(${x} ${y})"><circle r="26" fill="#9CCDEB"/><path d="M-14 -12c6-4 12 0 10 6s-10 4-12 10-6 0-6-6 2-6 8-10zM8 -4c6-2 12 2 10 8s-8 8-12 4 0-10 2-12z" fill="#D7EEF9"/>` +
+      [[-12, -14], [12, -18], [18, -2], [-4, 6]].map(([a, b]) => `<path d="M${a} ${b}c-3 0-5 2-5 5 0 4 5 8 5 8s5-4 5-8c0-3-2-5-5-5z" fill="#E23B3B"/>`).join('') + `</g>`;
+    const card = (x, y, w, h, icon, title, btn, id = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="#e3e3e3"/><rect x="${x}" y="${y + h}" width="${w}" height="3" fill="#000" opacity=".04"/>` + icon +
+      txt(x + w / 2, y + h - 52, title, w > 200 ? 15 : 11.5, `font-weight='800' text-anchor='middle' fill='${DG}'`) + sk(x + w / 2 - (w > 200 ? 100 : 44), y + h - 40, w > 200 ? 200 : 88, 4, '#c5cbd2') +
+      `<rect ${id ? `class="btn" data-b="${id}"` : ''} x="${x + w / 2 - (w > 200 ? 52 : 18)}" y="${y + h - 28}" width="${w > 200 ? 104 : 36}" height="16" rx="1.5" fill="${BTN}" style="transition:fill .2s"/>` + txt(x + w / 2, y + h - 17, btn, w > 200 ? 7.5 : 7, "font-weight='700' text-anchor='middle' fill='#fff'");
+    const filters = (labels, y, scr) => labels.map((l, i) => { const x = 10 + i * 92; return txt(x, y, l, 8.5, `font-weight='600' fill='${DG}'`) + `<rect x="${x}" y="${y + 4}" width="80" height="18" fill="#fff" stroke="${DG}"/><rect x="${x + 62}" y="${y + 4}" width="18" height="18" fill="${G}"/><path d="M${x + 66} ${y + 11}l5 5 5-5" fill="none" stroke="#fff" stroke-width="1.6"/>` + txt(x + 4, y + 17, 'All', 8, i === 1 ? `class="fv-${scr}"` : ''); }).join('');
+    const table = (heads, y, cellFn, scr) => `<rect x="0" y="${y}" width="640" height="26" fill="#EEF5EA"/>` + heads.map(([h, x]) => txt(x, y + 17, h, 8.5, `font-weight='700' text-anchor='middle' fill='${DG}'`)).join('') +
+      `<g class="rows-${scr}" style="transition:opacity .3s,transform .3s">` + [0, 1, 2].map(r => { const ry = y + 32 + r * 62; return `<rect x="4" y="${ry}" width="626" height="56" fill="#fff"/><rect x="4" y="${ry + 56}" width="626" height="2" fill="#000" opacity=".06"/>` + cellFn(ry + 28, r); }).join('') + `</g>`;
+    const list = (scr, items) => `<g class="dd-${scr}" style="opacity:0;transition:opacity .2s"><rect x="102" y="92" width="80" height="${items.length * 14 + 2}" fill="#fff" stroke="${DG}"/>` + items.map((l, i) => `<rect class="op-${scr}" x="103" y="${93 + i * 14}" width="78" height="14" fill="#fff"/>` + (l.startsWith('#') ? sk(108, 98 + i * 14, 40 + (i * 9) % 22, 4) : txt(108, 103 + i * 14, l, 8, "fill='#222'"))).join('') + `</g>`;
+
+    const A = header('INBOUND LOGISTICS PORTAL', false) + `<rect y="48" width="640" height="312" fill="#F8F8F8"/>` + txt(320, 70, 'Select your portal to continue', 10.5, `font-weight='600' text-anchor='middle' fill='${DG}'`) +
+      card(60, 86, 250, 236, ship(185, 170, 1.6) + `<g transform="translate(208 118)"><rect width="40" height="52" fill="#fff" stroke="#cfd6df"/><rect x="5" y="8" width="28" height="3" fill="#4A8BE0"/><rect x="5" y="15" width="24" height="2" fill="#bcc6d3"/><rect x="5" y="20" width="26" height="2" fill="#bcc6d3"/><rect x="5" y="25" width="20" height="2" fill="#bcc6d3"/></g><path d="M168 112c-5 0-8 3-8 8 0 6 8 13 8 13s8-7 8-13c0-5-3-8-8-8z" fill="#F0504A"/>`, 'Services Portal', '›  Open Services Portal', 'svc') +
+      card(330, 86, 250, 236, globe(455, 146) + ship(472, 186, 1.15) + `<g transform="translate(408 178)">${[0, 1, 2].map(i => `<rect x="${i * 9}" y="0" width="8" height="5" fill="${['#E84E3C', '#F2B233', '#2E66D0'][i]}"/><rect x="${i * 9}" y="6" width="8" height="5" fill="${['#2E66D0', '#E84E3C', '#F2B233'][i]}"/>`).join('')}</g>`, 'Internal Portal', '›  Open Internal Portal');
+    const icoDoc = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-16" y="-20" width="32" height="42" rx="3" fill="#2E3D63"/><rect x="-12" y="-14" width="24" height="32" fill="#fff"/><rect x="-6" y="-24" width="12" height="7" rx="2" fill="#6B7894"/>${[0, 1, 2, 3].map(i => `<path d="M-9 ${-8 + i * 7}l2 2 3-3" stroke="#2E66D0" stroke-width="1.6" fill="none"/><rect x="-2" y="${-8 + i * 7}" width="11" height="2" fill="#9aa7bd"/>`).join('')}</g>`;
+    const icoMoney = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-16" width="44" height="30" rx="2" fill="#2DB34A" stroke="#14501F" stroke-width="1.6"/><circle cx="-4" cy="-1" r="9" fill="#F2B233" stroke="#14501F" stroke-width="1.4"/><text x="-4" y="3" font-size="11" font-weight="800" text-anchor="middle" ${F} fill="#14501F">$</text>${[0, 1, 2, 3].map(i => `<rect x="20" y="${6 - i * 5}" width="14" height="4.5" rx="1" fill="#F2B233" stroke="#8a6512" stroke-width=".8"/>`).join('')}</g>`;
+    const icoIns = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-16" y="-22" width="34" height="42" rx="2" fill="#fff" stroke="#6B7894" stroke-width="1.6"/><rect x="-10" y="-16" width="22" height="5" fill="#2E66D0"/><rect x="-10" y="-7" width="20" height="2" fill="#bcc6d3"/><path d="M-12 2l9-4 9 4v6c0 7-9 11-9 11s-9-4-9-11z" fill="#2DB34A"/><path d="M-7 8l3 3 5-6" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="16" cy="12" r="7" fill="none" stroke="#2E3D63" stroke-width="2.4"/><path d="M21 17l6 6" stroke="#2E3D63" stroke-width="3"/></g>`;
+    const B = header('SERVICES PORTAL', true) + `<rect y="48" width="640" height="312" fill="#F8F8F8"/><rect x="18" y="74" width="604" height="232" fill="none" stroke="#e6e6e6"/>` +
+      card(30, 90, 136, 200, icoDoc(98, 140), 'Documents', '2025') + card(176, 90, 136, 200, ship(244, 146, 1.15) + `<path d="M244 108c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" fill="#F0504A"/>`, 'Vessel ETA Tracking', 'Open', 'eta') +
+      card(322, 90, 136, 200, icoMoney(390, 140), 'Shipment Payments', 'Open') + card(468, 90, 136, 200, icoIns(536, 140), 'Insurance', 'Open', 'ins');
+    const Cs = header('Vessel ETA', true) + `<rect y="48" width="640" height="312" fill="#fff"/>` + filters(['Operating Unit', 'Oil Type', 'Shipment Type', 'Year', 'Month'], 66, 'c') +
+      `<rect x="482" y="72" width="26" height="18" fill="#EEF5EA" stroke="#9ab389"/>` + txt(495, 84, 'Bulk', 7.5, "text-anchor='middle' font-weight='700'") + `<rect x="514" y="72" width="26" height="18" fill="#E7F0FB" stroke="#89a3c9"/>` + txt(527, 84, 'Cont', 7.5, "text-anchor='middle' font-weight='700'") + `<circle cx="566" cy="82" r="6" fill="none" stroke="${DG}" stroke-width="1.6" stroke-dasharray="30 8"/>` + txt(576, 85, 'Updated Weekly', 7.5, "font-weight='700'") +
+      table([['Vessel', 36], ['Item Name', 108], ['Shipment', 188], ['Supplier', 260], ['QT/MT', 330], ['ETA', 404], ['Demurrage/Day', 478], ['Agency', 546], ['OU', 604]], 100, (cy, r) =>
+        sk(14, cy - 2, 46, 5) + `<rect x="78" y="${cy - 10}" width="64" height="20" fill="#fff" stroke="${DG}"/><rect x="128" y="${cy - 10}" width="14" height="20" fill="${G}"/>` + sk(84, cy - 2, 36, 4, '#b9c2cf') + sk(172, cy - 2, 30, 4) + sk(234, cy - 2, 52, 4) +
+        `<rect x="302" y="${cy - 12}" width="56" height="24" fill="#f6f6f6"/>` + txt(330, cy + 3, ['62.50', '840.10', '12,430.00'][r], 9, "text-anchor='middle' filter='url(#dmb3)'") + txt(404, cy + 3, ['12-Mar-25', '20-Apr-25', '28-Apr-25'][r], 9, "font-weight='700' text-anchor='middle' filter='url(#dmb3)'") +
+        `<rect x="446" y="${cy - 26}" width="64" height="52" fill="${r === 2 ? '#E2F3E1' : '#DCEBFA'}"/>` + sk(458, cy - 2, 40, 4, '#9fb1c6') + sk(530, cy - 2, 32, 4) + sk(592, cy - 2, 22, 4), 'c') + `<g class="pick-c" style="opacity:0">` + txt(106, 83, 'Palm', 8, "filter='url(#dmb3)'") + txt(128, 83, 'oil', 8) + `</g>` + list('c', ['All', '#', '#', '#']);
+    const Ds = header('INSURANCE', true) + `<rect y="48" width="640" height="312" fill="#fff"/>` + filters(['Operating Unit', 'Payment Status', 'Year Shipping'], 66, 'd') +
+      `<g class="np" style="transition:opacity .4s">` + txt(296, 64, 'Not Paid', 9, "font-weight='600'") + `<rect x="296" y="70" width="38" height="20" fill="#F11F1F"/><rect x="340" y="70" width="78" height="20" fill="#F11F1F"/>` + txt(315, 84, '41', 9, "text-anchor='middle' fill='#300' filter='url(#dmb3)'") + txt(379, 84, '2,345,610.4', 9, "text-anchor='middle' fill='#300' filter='url(#dmb3)'") + `</g>` +
+      txt(430, 64, 'Paid', 9, "font-weight='600'") + `<rect x="430" y="70" width="38" height="20" fill="#2DB34A"/><rect x="474" y="70" width="86" height="20" fill="#2DB34A"/>` + txt(449, 84, '118', 9, "text-anchor='middle' fill='#031' filter='url(#dmb3)'") + txt(517, 84, '8,902,113.70', 9, "text-anchor='middle' fill='#031' filter='url(#dmb3)'") +
+      table([['Vessel Name', 42], ['Item Name', 122], ['Year Shipping', 196], ['Net Shortage', 266], ['Price (USD)', 334], ['Claimed(SAR)', 404], ['Status', 474], ['OU', 580]], 100, (cy, r) =>
+        sk(16, cy - 2, 52, 5) + sk(96, cy - 2, 54, 4, '#b9c2cf') + txt(196, cy + 3, '2025', 9, "text-anchor='middle'") + `<rect x="238" y="${cy - 12}" width="56" height="24" fill="#f6f6f6"/>` + txt(266, cy + 3, '1.92770', 9, "text-anchor='middle' filter='url(#dmb3)'") +
+        `<rect x="306" y="${cy - 12}" width="56" height="24" fill="#f6f6f6"/>` + txt(334, cy + 3, '1,140.25', 9, "text-anchor='middle' filter='url(#dmb3)'") + `<rect x="376" y="${cy - 12}" width="56" height="24" fill="#f6f6f6"/>` + txt(404, cy + 3, '61,204.30', 9, "text-anchor='middle' filter='url(#dmb3)'") +
+        `<rect x="448" y="${cy - 12}" width="52" height="24" fill="#D7EAC0"/>` + txt(474, cy + 4, 'Paid', 9.5, `font-weight='700' text-anchor='middle' fill='${DG}'`) + sk(570, cy - 2, 20, 4), 'd') + list('d', ['All', 'Paid', 'Not Paid']);
+    svg.innerHTML = `<defs>${blurDef('dmb3')}</defs><rect width="640" height="360" fill="#F8F8F8"/>` + [A, B, Cs, Ds].map((x, i) => `<g class="scr" data-s="${i}" style="opacity:0;transition:opacity .35s">${x}</g>`).join('') + CURSOR;
+
+    const scr = $$(svg, '.scr');
+    const show = i => scr.forEach((g, k) => { g.style.opacity = k === i ? 1 : 0; g.style.pointerEvents = 'none'; });
+    const press = (b, on) => { const el = $(svg, `.btn[data-b="${b}"]`); if (el) el.setAttribute('fill', on ? '#3f3837' : BTN); };
+    const dd = (k, v) => { $(svg, `.dd-${k}`).style.opacity = v ? 1 : 0; $$(svg, `.op-${k}`).forEach(o => o.setAttribute('fill', '#fff')); };
+    const hov = (k, i) => $$(svg, `.op-${k}`).forEach((o, n) => o.setAttribute('fill', n === i ? '#EEF5EA' : '#fff'));
+    const refresh = k => { const r = $(svg, `.rows-${k}`); r.style.opacity = 0.2; r.style.transform = 'translateY(4px)'; setTimeout(() => { r.style.opacity = 1; r.style.transform = 'none'; }, 260); };
+    const reset = () => { show(0); ['svc', 'eta', 'ins'].forEach(b => press(b, false)); dd('c', false); dd('d', false); $(svg, '.fv-c').textContent = 'All'; $(svg, '.pick-c').style.opacity = 0; $(svg, '.fv-d').textContent = 'All'; $(svg, '.np').style.opacity = 1; };
+    return player(svg, 16, [[0, 430, 200], [0.6, 430, 200], [1.6, 185, 304], [2.2, 185, 304], [3.2, 244, 270], [3.9, 244, 270], [4.8, 142, 79], [5.3, 142, 79], [5.9, 142, 113], [6.5, 142, 113], [7.5, 34, 26], [8.1, 34, 26], [9.0, 536, 270], [9.7, 536, 270], [10.6, 142, 79], [11.1, 142, 79], [11.7, 142, 114], [12.4, 142, 114], [13.4, 34, 26], [14.1, 34, 26], [15.2, 430, 200], [16, 430, 200]],
+      [[1.65, 'click'], [1.65, () => press('svc', true)], [1.9, () => show(1)], [3.25, 'click'], [3.25, () => press('eta', true)], [3.5, () => show(2)],
+       [4.85, 'click'], [4.95, () => dd('c', true)], [5.9, () => hov('c', 1)], [6.0, 'click'], [6.15, () => { dd('c', false); $(svg, '.fv-c').textContent = ''; $(svg, '.pick-c').style.opacity = 1; refresh('c'); }],
+       [7.55, 'click'], [7.75, () => { show(1); press('eta', false); }], [9.05, 'click'], [9.05, () => press('ins', true)], [9.3, () => show(3)],
+       [10.65, 'click'], [10.75, () => dd('d', true)], [11.7, () => hov('d', 1)], [11.8, 'click'], [11.95, () => { dd('d', false); $(svg, '.fv-d').textContent = 'Paid'; $(svg, '.np').style.opacity = 0.25; refresh('d'); }],
+       [13.45, 'click'], [13.65, () => { show(0); press('svc', false); press('ins', false); }]], reset);
+  }
+
+    return () => {};
+  }
+  demoRef(kind) {
+    this.demoRefs = this.demoRefs || {};
+    if (!this.demoRefs[kind]) { let stop = null; this.demoRefs[kind] = el => { if (stop) { stop(); stop = null; } if (el) stop = this.buildDemo(kind, el); }; }
+    return this.demoRefs[kind];
+  }
+
   filteredCerts() { return this.state.cf === 'all' ? this.certs : this.certs.filter(c => c.cat === this.state.cf); }
   stepCert(d) {
     const list = this.filteredCerts();
@@ -718,7 +941,8 @@ class Component extends DCLogic {
     const chip = on => ({ border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--ink)' });
 
     const pFilters = [['all', 'All'], ['ai', 'AI & ML'], ['bi', 'BI & Apps'], ['de', 'Data Engineering']].map(([k, label]) => ({ label, ...chip(st.pf === k), pick: () => this.setState({ pf: k }) }));
-    const visProjects = this.projects.filter(p => st.pf === 'all' || p.f === st.pf).map(p => ({ ...p, hasVideo: !!p.video, hasRepo: !!p.repo, repo: p.repo || '', hasShot: !p.noShot, isSensitive: !!p.sensitive, hasAward: !!p.award, stack3: p.stack.slice(0, 3), open: open(p.id) }));
+    const visProjects = this.projects.filter(p => st.pf === 'all' || p.f === st.pf).map(p => ({ ...p, hasVideo: !!p.video, hasRepo: !!p.repo, repo: p.repo || '', hasShot: !p.noShot, isSensitive: !!p.sensitive, sensTag: !!p.sensitive && !p.demo, hasDemo: !!p.demo, noDemo: !p.demo, demoTag: p.demoTag || '', tagPos: p.demoTop ? 'top:8px' : 'bottom:8px',
+      demoEl: p.demo ? React.createElement('svg', { className: 'dm', viewBox: '0 0 640 360', role: 'img', 'aria-label': p.demoLabel, ref: this.demoRef(p.demo), style: { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' } }) : null, hasAward: !!p.award, stack3: p.stack.slice(0, 3), open: open(p.id) }));
     const apRaw = projById(st.active);
 
     const skGroups = this.skillCats.map(c => {
