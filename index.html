@@ -504,7 +504,7 @@ class Component extends DCLogic {
       approach: ['Developed a centralized Power BI dashboard to track certificates across two categories: continuous certificates requiring renewal and one-time certificates requiring new issuance upon expiration.', 'Organized certificate records by status, highlighting renewed, active, soon-to-expire, and expired certificates.', 'Implemented a three-month advance alert to help the team identify continuous certificates approaching expiration and initiate renewal in time.', 'Included direct links to certificate registration and renewal platforms, simplifying access to the required services.', 'Designed the dashboard to support certificate monitoring by both the Inbound Logistics team and its management.'],
       outcome: 'Delivered a centralized certificate monitoring dashboard that improved visibility into certificate validity and renewal status, helped the team proactively identify upcoming expirations, and simplified access to renewal platforms, reducing manual tracking effort.',
       stack: ['Power BI', 'Data modeling'] },
-    { id: 'emaar-kpi', f: 'bi', sensitive: true, cat: 'Business Intelligence · Performance Monitoring', title: 'Strategic KPI Dashboards', org: 'Emaar · KAEC', date: '06/2024 – 08/2024', role: 'BI & Analytics Intern',
+    { id: 'emaar-kpi', f: 'bi', sensitive: true, demo: 'kpi', demoTag: 'Names masked', demoLabel: 'Miniature of the KPI and Initiatives dashboards being explored, with names masked and figures blurred', cat: 'Business Intelligence · Performance Monitoring', title: 'Strategic KPI Dashboards', org: 'Emaar · KAEC', date: '06/2024 – 08/2024', role: 'BI & Analytics Intern',
       summary: 'Power BI dashboards to monitor key performance indicators and strategic initiatives.',
       challenge: 'Departments needed a clear and accessible way to monitor key performance indicators and track the progress of strategic initiatives across the organization.',
       approach: ['Designed and developed Power BI dashboards to monitor KPIs and strategic initiatives.', 'Organized reporting views to support navigation across departments, initiatives, and activities.', 'Created interactive reporting pages to make performance information easier to explore and monitor.'],
@@ -715,7 +715,7 @@ class Component extends DCLogic {
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const F = "font-family='DM Sans,system-ui,sans-serif'";
   const SK = '#d3d9e1';
-  const blurDef = id => `<filter id="${id}" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.5"/></filter>`;
+  const blurDef = id => `<filter id="${id}" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="4.5"/></filter>`;
   const sk = (x, y, w, h = 5, c = SK) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
   const txt = (x, y, s, size, o = '') => `<text x="${x}" y="${y}" font-size="${size}" ${F} ${o}>${s}</text>`;
   const CURSOR = `<g class="cur" style="opacity:0"><circle class="rip" r="14" fill="#2b6fd6" opacity="0"/><path d="M0 0L0 17L4.6 13.2L7.6 20.2L10.2 19.1L7.3 12.2L13 12.2Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" transform="scale(1.5)"/></g>`;
@@ -953,6 +953,60 @@ class Component extends DCLogic {
       const io = new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !raf && alive) raf = requestAnimationFrame(tick); }, { threshold: 0.15 });
       io.observe(svg); render(0);
       return () => { alive = false; io.disconnect(); cancelAnimationFrame(raf); };
+    }
+    if (kind === 'kpi') {
+      const NAVY = '#1b2440', FR = '#dfe4ec';
+      const ST = [['Not Measured', '#8C8C8C'], ['No Submission', '#8B1A1A'], ['Off-Track', '#E84B4B'], ['Under-achieving', '#F5C04A'], ['Achieving', '#5CC96B'], ['Over-achieving', '#2E8B57']];
+      // made-up figures, shapes only loosely like the real report
+      const DON = [14, 5, 18, 8, 22, 12];
+      const ROWS = [[[4, 2]], [[2, 1], [3, 1], [4, 1]], [[2, 2]], [[0, 2], [4, 1]], [[0, 1], [4, 2]], [[2, 1], [3, 1], [4, 2], [5, 1]], [[0, 1], [3, 1], [5, 2]], [[0, 1], [4, 1]], [[0, 2], [2, 1], [4, 2]], [[0, 1], [2, 2]], [[2, 1], [4, 3]], [[0, 2], [4, 1]], [[2, 2], [4, 3]], [[2, 3]], [[4, 2], [5, 1]], [[1, 3], [4, 1]], [[0, 1], [2, 1], [3, 1], [5, 1]], [[5, 4]]];
+      const D1 = [[16, '#4BA3F0', 'Started'], [8, '#B4C0CB', 'Not Started']];
+      const D2 = [[7, '#F07030', 'At Risk'], [8, '#5CB85C', 'On-Track'], [1, '#F5A623', 'Off-Track']];
+      const COLS = [[2, 3, 0], [3, 1, 0], [0, 2, 0], [0, 2, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], [1, 1, 0], [0, 1, 0]];
+      const ring = (cx, cy, r, w, parts, cls) => { const C = 2 * Math.PI * r, tot = parts.reduce((a, p) => a + p[0], 0); let off = 0, o = '';
+        parts.forEach(([v, col], i) => { const len = v / tot * C; o += `<circle class="${cls}" data-i="${i}" data-len="${len.toFixed(2)}" data-c="${C.toFixed(2)}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="0 ${C.toFixed(2)}" transform="rotate(${-90 + off / tot * 360} ${cx} ${cy})" style="transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1),opacity .35s"/>`; off += v; }); return o; };
+      const tabs = on => [['KPIs', 14], ['Initiatives', 72]].map(([l, x], i) => `<rect x="${x}" y="11" width="${i ? 62 : 52}" height="20" rx="10" fill="${i === on ? NAVY : '#fff'}" stroke="${NAVY}" stroke-width="1"/>` + txt(x + (i ? 31 : 26), 24.5, l, 8.5, `font-weight='700' text-anchor='middle' fill='${i === on ? '#fff' : NAVY}'`)).join('');
+      const panel = (x, y, w, h, title) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" stroke="${FR}"/>` + txt(x + w / 2, y + 15, title, 9, `text-anchor='middle' fill='#2a2f3a'`);
+      const tip = (cls) => `<g class="${cls}" style="opacity:0;transition:opacity .25s"><rect width="86" height="40" rx="3" fill="#fff" stroke="#9aa6b5"/>${sk(7, 9, 46, 4, '#6e7887') + sk(7, 19, 64, 4) + sk(7, 29, 36, 4)}</g>`;
+      // ---- page 1: KPIs
+      let p1 = `<rect width="640" height="360" fill="#F7F8FA"/>` + tabs(0) + txt(340, 26, 'Overall Key Performance Indicators Progress - YTD', 13, `font-weight='700' text-anchor='middle' fill='${NAVY}'`) + sk(280, 34, 70, 4, '#b7c0cc');
+      p1 += panel(14, 50, 238, 298, 'KPIs Performance Overall') + ring(84, 196, 44, 20, DON.map((v, i) => [v, ST[i][1]]), 'd1') +
+        txt(84, 200, '79', 20, `text-anchor='middle' fill='${NAVY}' filter='url(#dmbk)'`) + txt(84, 212, '# KPIs', 7, `text-anchor='middle' fill='#8a93a3'`);
+      ST.forEach(([l, c], i) => { p1 += `<g class="lg1" data-i="${i}" style="transition:opacity .35s"><circle cx="158" cy="${164 + i * 14}" r="3.4" fill="${c}"/>` + txt(165, 167 + i * 14, l, 8, `fill='#2a2f3a'`) + `</g>`; });
+      p1 += panel(260, 50, 366, 298, 'KPIs Performance Overall');
+      ROWS.forEach((r, k) => { const y = 72 + k * 14.6; p1 += sk(268 + (k * 13) % 30, y + 3, 72 - (k * 13) % 30, 4.5) + `<g class="row1" data-k="${k}" style="transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1) ${(k * 0.03).toFixed(2)}s">`;
+        let x = 348; r.forEach(([si, n]) => { p1 += `<rect class="seg1" data-i="${si}" x="${x}" y="${y}" width="${n * 44}" height="10.5" fill="${ST[si][1]}" style="transition:opacity .35s"/>`; x += n * 44; }); p1 += `</g>`; });
+      p1 += tip('tp1');
+      // ---- page 2: initiatives
+      let p2 = `<rect width="640" height="360" fill="#F7F8FA"/>` + tabs(1) + txt(340, 28, 'Initiatives Dashboard', 16, `font-weight='800' text-anchor='middle' fill='${NAVY}'`);
+      p2 += panel(14, 48, 300, 142, 'Overview of Initiatives') + ring(104, 124, 38, 18, D1, 'd2a') + txt(104, 128, '24', 16, `text-anchor='middle' fill='${NAVY}' filter='url(#dmbk)'`) + txt(104, 139, '# of initiatives', 6.5, `text-anchor='middle' fill='#8a93a3'`);
+      D1.forEach(([v, c, l], i) => { p2 += `<circle cx="196" cy="${112 + i * 15}" r="3.4" fill="${c}"/>` + txt(203, 115 + i * 15, l, 8, `fill='#2a2f3a'`); });
+      p2 += panel(322, 48, 304, 142, 'Started Initiatives - Status') + ring(420, 124, 38, 18, D2, 'd2b');
+      D2.forEach(([v, c, l], i) => { p2 += `<g class="lg2" data-i="${i}" style="transition:opacity .35s"><circle cx="508" cy="${105 + i * 15}" r="3.4" fill="${c}"/>` + txt(515, 108 + i * 15, l, 8, `fill='#2a2f3a'`) + `</g>`; });
+      p2 += panel(14, 198, 612, 150, '# of Initiatives per Department');
+      const CC = ['#5CB85C', '#F07030', '#F5A623'];
+      COLS.forEach((c, k) => { const x = 46 + k * 64; let y = 318, g = ''; [1, 0, 2].forEach(si => { const n = c[si]; if (!n) return; const h = n * 20; y -= h; g += `<rect class="seg2" data-i="${si === 0 ? 1 : si === 1 ? 0 : 2}" x="${x}" y="${y}" width="46" height="${h}" fill="${CC[si]}" style="transition:opacity .35s"/>`; });
+        p2 += `<g class="col2" style="transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1) ${(k * 0.05).toFixed(2)}s">${g}</g>` + sk(x + 4, 326, 38, 4) + (k % 3 === 0 ? sk(x + 10, 334, 26, 4) : ''); });
+      p2 += tip('tp2');
+      svg.innerHTML = `<defs><filter id="dmbk" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="5"/></filter></defs>` +
+        `<g class="pg" data-p="0" style="transition:opacity .4s">${p1}</g><g class="pg" data-p="1" style="opacity:0;transition:opacity .4s">${p2}</g>` + CURSOR;
+
+      const pgs = $$(svg, '.pg');
+      const grow = (p, on) => {
+        if (p === 0) { $$(svg, '.row1').forEach(g => g.style.transform = `scaleX(${on ? 1 : 0})`); $$(svg, '.d1').forEach(c => c.style.strokeDasharray = `${on ? c.dataset.len : 0} ${c.dataset.c}`); }
+        else { $$(svg, '.col2').forEach(g => g.style.transform = `scaleY(${on ? 1 : 0})`); $$(svg, '.d2a,.d2b').forEach(c => c.style.strokeDasharray = `${on ? c.dataset.len : 0} ${c.dataset.c}`); }
+      };
+      const show = p => { pgs.forEach((g, i) => g.style.opacity = i === p ? 1 : 0); grow(p, true); grow(1 - p, false); };
+      const f1 = i => { $$(svg, '.d1').forEach(c => c.style.opacity = i == null || +c.dataset.i === i ? 1 : 0.15); $$(svg, '.seg1').forEach(r => r.style.opacity = i == null || +r.dataset.i === i ? 1 : 0.12); $$(svg, '.lg1').forEach(g => g.style.opacity = i == null || +g.dataset.i === i ? 1 : 0.4); };
+      const f2 = i => { $$(svg, '.d2b').forEach(c => c.style.opacity = i == null || +c.dataset.i === i ? 1 : 0.15); $$(svg, '.seg2').forEach(r => r.style.opacity = i == null || +r.dataset.i === i ? 1 : 0.12); $$(svg, '.lg2').forEach(g => g.style.opacity = i == null || +g.dataset.i === i ? 1 : 0.4); };
+      const tipAt = (cls, x, y, on) => { const g = $(svg, '.' + cls); g.setAttribute('transform', `translate(${x} ${y})`); g.style.opacity = on ? 1 : 0; };
+      const reset = () => { show(0); f1(null); f2(null); tipAt('tp1', 0, 0, false); tipAt('tp2', 0, 0, false); };
+      requestAnimationFrame(() => requestAnimationFrame(reset));
+      const rowY = k => 72 + k * 14.6 + 5;
+      return player(svg, 16, [[0, 520, 40], [0.8, 520, 40], [1.8, 420, rowY(5)], [3.4, 420, rowY(5)], [4.4, 175, 192], [5.4, 175, 192], [5.8, 175, 192], [6.3, 175, 192], [7.4, 102, 22], [8.2, 102, 22], [9.2, 72, 280], [10.6, 72, 280], [11.6, 535, 120], [12.6, 535, 120], [13.4, 535, 120], [14.4, 40, 22], [15.3, 40, 22], [16, 520, 40]],
+        [[1.9, () => tipAt('tp1', 432, rowY(5) + 6, true)], [3.4, () => tipAt('tp1', 432, rowY(5) + 6, false)], [4.45, 'click'], [4.55, () => f1(2)], [6.35, 'click'], [6.45, () => f1(null)],
+         [7.45, 'click'], [7.55, () => show(1)], [9.3, () => tipAt('tp2', 84, 232, true)], [10.6, () => tipAt('tp2', 84, 232, false)], [11.65, 'click'], [11.75, () => f2(1)],
+         [14.45, 'click'], [14.55, () => { f2(null); show(0); }]], reset);
     }
     return () => {};
   }
