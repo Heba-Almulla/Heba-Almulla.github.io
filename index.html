@@ -151,7 +151,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
         <article data-reveal style="display:flex;flex-direction:column;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);overflow:hidden">
           <sc-if value="{{ p.hasShot }}" hint-placeholder-val="{{ true }}">
             <div style="position:relative;aspect-ratio:16/9;background:var(--accent-soft)">
-              <sc-if value="{{ p.hasDemo }}" hint-placeholder-val="{{ false }}">{{ p.demoEl }}<span style="position:absolute;right:8px;{{ p.tagPos }};max-width:calc(100% - 16px);padding:2px 8px;border-radius:999px;background:oklch(0.22 0.03 260 / 0.78);color:oklch(0.98 0 0);font-size:10.5px;line-height:1.35;pointer-events:none">{{ p.demoTag }}</span></sc-if>
+              <sc-if value="{{ p.hasDemo }}" hint-placeholder-val="{{ false }}">{{ p.demoEl }}<span style="position:absolute;right:8px;{{ p.tagPos }};display:{{ p.tagDisp }};max-width:calc(100% - 16px);padding:2px 8px;border-radius:999px;background:oklch(0.22 0.03 260 / 0.78);color:oklch(0.98 0 0);font-size:10.5px;line-height:1.35;pointer-events:none">{{ p.demoTag }}</span></sc-if>
               <sc-if value="{{ p.noDemo }}" hint-placeholder-val="{{ true }}"><image-slot id="shot-{{ p.id }}" shape="rect" fit="contain" placeholder="Project screenshot" style="width:100%;height:100%"></image-slot></sc-if>
               <sc-if value="{{ p.hasVideo }}" hint-placeholder-val="{{ false }}">
                 <span style="position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11.5px;font-weight:600;line-height:1.35;pointer-events:none">▶ Demo video inside</span>
@@ -510,7 +510,7 @@ class Component extends DCLogic {
       approach: ['Designed and developed Power BI dashboards to monitor KPIs and strategic initiatives.', 'Organized reporting views to support navigation across departments, initiatives, and activities.', 'Created interactive reporting pages to make performance information easier to explore and monitor.'],
       outcome: 'Delivered interactive KPI dashboards that improved visibility into organizational performance and provided management with a structured view of strategic initiative progress.',
       stack: ['Power BI'] },
-    { id: 'kaec', f: 'de', cat: 'Data Engineering · Big Data', title: 'KAEC Data Pipelines', org: 'Emaar · KAEC', date: '06/2024 – 08/2024', role: 'BI & Analytics Intern',
+    { id: 'kaec', demo: 'pipe', demoLabel: 'Animated diagram: data moves from KAEC’s SOAP web service to a Linux server, then splits into blocks stored in Hadoop HDFS', f: 'de', cat: 'Data Engineering · Big Data', title: 'KAEC Data Pipelines', org: 'Emaar · KAEC', date: '06/2024 – 08/2024', role: 'BI & Analytics Intern',
       summary: 'Retrieved data from KAEC’s SOAP web service and stored it in Hadoop HDFS for future analytics.',
       challenge: 'Data from KAEC’s web service needed to be collected and stored in a distributed environment to support future data integration and analytics.',
       approach: ['Worked with Apache Hadoop HDFS in a Linux environment to manage and monitor distributed data storage.', 'Retrieved data from KAEC’s SOAP web service, then transferred and stored it in Hadoop HDFS.', 'Installed and explored Apache NiFi to understand its data ingestion and flow management capabilities in preparation for future pipeline implementation.'],
@@ -917,6 +917,43 @@ class Component extends DCLogic {
        [13.45, 'click'], [13.65, () => { show(0); press('svc', false); press('ins', false); }]], reset);
   }
 
+    if (kind === 'pipe') {
+      const INK = '#E9EDF5', MUTED = '#9AA6BD', ICE = '#9CCBEA', GO = '#7BD88F', YEL = '#FFD21E', BC = ['#FFD21E', '#5EC2F2', '#7BD88F'];
+      const MF = "font-family='JetBrains Mono,ui-monospace,monospace'";
+      const X = [112, 320, 528], Y = 168;
+      const clamp = v => Math.max(0, Math.min(1, v)), ease = u => u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+      let s = `<defs><linearGradient id="dmbgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C2643"/><stop offset="1" stop-color="#131A30"/></linearGradient></defs><rect width="640" height="360" fill="url(#dmbgp)"/>`;
+      s += `<path d="M${X[0] + 52} ${Y}H${X[1] - 52}M${X[1] + 52} ${Y}H${X[2] - 52}" stroke="rgba(233,237,245,.22)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+      s += `<path class="trail" d="M${X[0] + 52} ${Y}H${X[2] - 52}" stroke="${ICE}" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+      const ring = x => `<circle class="hl" cx="${x}" cy="${Y}" r="50" fill="rgba(233,237,245,.06)" stroke="rgba(233,237,245,.16)" stroke-width="1.5"/>`;
+      s += ring(X[0]) + `<g transform="translate(${X[0]} ${Y})"><circle r="22" fill="none" stroke="${ICE}" stroke-width="2.4"/><ellipse rx="10" ry="22" fill="none" stroke="${ICE}" stroke-width="2"/><path d="M-22 0H22M-19 -11H19M-19 11H19" stroke="${ICE}" stroke-width="1.8"/></g>`;
+      s += ring(X[1]) + `<g transform="translate(${X[1]} ${Y})"><rect x="-26" y="-20" width="52" height="38" rx="5" fill="#0D1220" stroke="${INK}" stroke-width="2"/><path d="M-17 -8l7 6-7 6" fill="none" stroke="${GO}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 5h14" stroke="${GO}" stroke-width="2.4" stroke-linecap="round"/><path d="M-12 24h24" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      s += ring(X[2]) + [-20, 0, 20].map((dx, i) => `<g transform="translate(${X[2] + dx} ${Y - 10 + (i === 1 ? -6 : 0)})"><ellipse rx="11" ry="3.5" fill="#0D1220" stroke="${YEL}" stroke-width="1.8"/><path d="M-11 0v20a11 3.5 0 0 0 22 0V0" fill="#0D1220" stroke="${YEL}" stroke-width="1.8"/></g>`).join('');
+      [['KAEC web service', 'SOAP · XML'], ['Linux server', 'retrieve &amp; transfer'], ['Hadoop HDFS', 'distributed storage']].forEach(([a, b], i) => {
+        s += txt(X[i], Y + 82, a, 17, `font-weight='700' text-anchor='middle' fill='${INK}'`) + `<text x="${X[i]}" y="${Y + 102}" font-size="11.5" ${MF} text-anchor="middle" fill="${MUTED}">${b}</text>`;
+        s += `<g transform="translate(${X[i]} ${Y - 74})"><circle r="11" fill="${YEL}"/>` + txt(0, 4, String(i + 1), 11, "font-weight='800' text-anchor='middle' fill='#141B2E'") + `</g>`;
+      });
+      s += `<g class="file"><rect x="-11" y="-14" width="22" height="28" rx="3" fill="${INK}"/><path d="M-6 -6h12M-6 0h12M-6 6h8" stroke="#5E6B85" stroke-width="1.6"/></g>`;
+      BC.forEach(c => { s += `<rect class="pblk" x="-7" y="-6" width="14" height="12" rx="2" fill="${c}" style="opacity:0"/>`; });
+      svg.innerHTML = s;
+      const file = svg.querySelector('.file'), bs = svg.querySelectorAll('.pblk'), hl = svg.querySelectorAll('.hl'), trail = svg.querySelector('.trail');
+      const render = t => {
+        let x = t < 2.1 ? X[0] + (X[1] - X[0]) * seg(t, 0.3, 1.9) : X[1] + (X[2] - X[1]) * seg(t, 2.3, 3.9);
+        file.setAttribute('transform', `translate(${x} ${Y - 2 * Math.sin(t * 6)})`); file.style.opacity = t < 0.3 || t > 4.0 ? 0 : 1;
+        const prog = t < 2.1 ? 0.5 * seg(t, 0.3, 1.9) : 0.5 + 0.5 * seg(t, 2.3, 3.9);
+        trail.setAttribute('stroke-dashoffset', String(1 - (t > 5.4 ? 0 : prog))); trail.style.opacity = t > 5.4 ? 1 - seg(t, 5.4, 5.9) : 1;
+        const at = t < 1.9 ? 0 : t < 3.9 ? 1 : 2;
+        hl.forEach((c, i) => { c.setAttribute('stroke', i === at ? ICE : 'rgba(233,237,245,.16)'); c.setAttribute('fill', i === at ? 'rgba(156,203,234,.10)' : 'rgba(233,237,245,.06)'); });
+        bs.forEach((b, i) => { const u = seg(t, 4.0 + i * 0.12, 4.8 + i * 0.12), tx = X[2] + [-20, 0, 20][i], ty = Y + 22 + (i === 1 ? -6 : 0);
+          b.style.opacity = t > 4.0 && t < 5.7 ? 1 : 0; b.setAttribute('transform', `translate(${X[2] + (tx - X[2]) * u} ${Y + (ty - Y) * u})`); });
+      };
+      if (REDUCE) { render(5); return () => {}; }
+      let clock = 0, prev = null, vis = false, raf = 0, alive = true;
+      const tick = now => { raf = 0; if (!alive || !vis) { prev = null; return; } if (prev !== null) clock += Math.min(0.1, (now - prev) / 1000); prev = now; render(clock % 6); raf = requestAnimationFrame(tick); };
+      const io = new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !raf && alive) raf = requestAnimationFrame(tick); }, { threshold: 0.15 });
+      io.observe(svg); render(0);
+      return () => { alive = false; io.disconnect(); cancelAnimationFrame(raf); };
+    }
     return () => {};
   }
   demoRef(kind) {
@@ -941,7 +978,7 @@ class Component extends DCLogic {
     const chip = on => ({ border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--ink)' });
 
     const pFilters = [['all', 'All'], ['ai', 'AI & ML'], ['bi', 'BI & Apps'], ['de', 'Data Engineering']].map(([k, label]) => ({ label, ...chip(st.pf === k), pick: () => this.setState({ pf: k }) }));
-    const visProjects = this.projects.filter(p => st.pf === 'all' || p.f === st.pf).map(p => ({ ...p, hasVideo: !!p.video, hasRepo: !!p.repo, repo: p.repo || '', hasShot: !p.noShot, isSensitive: !!p.sensitive, sensTag: !!p.sensitive && !p.demo, hasDemo: !!p.demo, noDemo: !p.demo, demoTag: p.demoTag || '', tagPos: p.demoTop ? 'top:8px' : 'bottom:8px',
+    const visProjects = this.projects.filter(p => st.pf === 'all' || p.f === st.pf).map(p => ({ ...p, hasVideo: !!p.video, hasRepo: !!p.repo, repo: p.repo || '', hasShot: !p.noShot, isSensitive: !!p.sensitive, sensTag: !!p.sensitive && !p.demo, hasDemo: !!p.demo, noDemo: !p.demo, demoTag: p.demoTag || '', tagPos: p.demoTop ? 'top:8px' : 'bottom:8px', tagDisp: p.demoTag ? 'inline' : 'none',
       demoEl: p.demo ? React.createElement('svg', { className: 'dm', viewBox: '0 0 640 360', role: 'img', 'aria-label': p.demoLabel, ref: this.demoRef(p.demo), style: { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' } }) : null, hasAward: !!p.award, stack3: p.stack.slice(0, 3), open: open(p.id) }));
     const apRaw = projById(st.active);
 
