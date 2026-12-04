@@ -23,6 +23,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
+.rec-q{animation:recIn 420ms ease}
+@keyframes recIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rec-q{animation:none}}
 .xp-row{display:grid;grid-template-columns:150px 34px minmax(0,1fr);gap:0 18px}
 .xp-date{padding-top:30px;text-align:right}
 .xp-rail{position:relative;display:flex;justify-content:center}
@@ -185,7 +188,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px"><span style="font-weight:700;font-size:16px">{{ g.label }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">{{ g.count }}</span></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="6">
-                <button onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid {{ s.border }};background:{{ s.bg }};color:{{ s.color }};font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background 160ms, border-color 160ms" style-hover="border-color:var(--accent)">{{ s.icon }}{{ s.name }}</button>
+                <button onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid {{ s.border }};background:{{ s.bg }};color:{{ s.color }};font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background 160ms, border-color 160ms" style-hover="border-color:var(--accent)">{{ s.icon }}{{ s.name }}</button>
               </sc-for>
             </div>
           </div>
@@ -294,6 +297,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px)">
     <div data-reveal style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px">06 — Certificates &amp; awards</div>
     <h2 data-reveal style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-0.015em;margin:0 0 40px">Learning &amp; recognition</h2>
+    <div data-reveal style="display:flex;flex-wrap:wrap;gap:28px;padding:clamp(28px,4vw,44px);border-radius:var(--r);background:var(--hero-bg);color:var(--hero-ink);margin-bottom:56px;align-items:center">
+      <div style="flex:0 0 auto;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(72px,9vw,120px);line-height:0.9;color:var(--hero-accent)">1st</div>
+      <div style="flex:1 1 360px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:8px">First Place Winner</div>
+        <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:8px">OBSER: Bidirectional Translation of Braille &amp; Arabic</div>
+        <div style="font-size:15px;color:var(--hero-muted)">Data Science Department, Innovation and Entrepreneurship Forum, University of Jeddah</div>
+      </div>
+      <button onClick="{{ openObser }}" style="padding:12px 20px;border-radius:var(--r);border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);font:inherit;font-weight:600;cursor:pointer" style-hover="background:var(--hero-line)">View project →</button>
+    </div>
     <div data-reveal style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px">
       <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:28px">Certificates</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -316,15 +328,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
         <button onClick="{{ toggleCerts }}" style="padding:12px 22px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ certToggleLabel }}</button>
       </div>
     </sc-if>
-    <div data-reveal style="display:flex;flex-wrap:wrap;gap:28px;padding:clamp(28px,4vw,44px);border-radius:var(--r);background:var(--hero-bg);color:var(--hero-ink);margin-top:56px;align-items:center">
-      <div style="flex:0 0 auto;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(72px,9vw,120px);line-height:0.9;color:var(--hero-accent)">1st</div>
-      <div style="flex:1 1 360px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:8px">First Place Winner</div>
-        <div style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:8px">OBSER: Bidirectional Translation of Braille &amp; Arabic</div>
-        <div style="font-size:15px;color:var(--hero-muted)">Data Science Department, Innovation and Entrepreneurship Forum, University of Jeddah</div>
-      </div>
-      <button onClick="{{ openObser }}" style="padding:12px 20px;border-radius:var(--r);border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);font:inherit;font-weight:600;cursor:pointer" style-hover="background:var(--hero-line)">View project →</button>
-    </div>
   </div>
 </section>
 
@@ -346,7 +349,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <figure data-reveal style="flex:2 1 460px;margin:0;padding:clamp(28px,4vw,48px);border-radius:var(--r);background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column">
         <div style="font-family:var(--fh);font-size:96px;line-height:0.6;height:44px;color:var(--accent)">“</div>
-        <blockquote style="margin:0 0 28px;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(21px,2.2vw,27px);line-height:1.4;flex:1;text-wrap:pretty">{{ rec.text }}</blockquote>
+        <blockquote key="{{ rec.name }}" class="rec-q" style="margin:0 0 28px;font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(21px,2.2vw,27px);line-height:1.4;flex:1;text-wrap:pretty">{{ rec.text }}</blockquote>
         <figcaption style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding-top:20px;border-top:1px solid var(--line)">
           <span style="min-width:0;flex:1 1 280px">
             <span style="display:block;font-weight:700;font-size:16px">{{ rec.name }}</span>
@@ -373,7 +376,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       <a href="assets/Heba_Almulla_CV.pdf" download="Heba_Almulla_CV.pdf" style="display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600" style-hover="filter:brightness(1.08)">Download CV</a>
     </div>
     <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:48px">
-      <a href="mailto:hebakhalidalmulla0@gmail.com" style="display:block;padding:20px;border-radius:var(--r);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none" style-hover="background:var(--hero-line)"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:6px">Email</div><div style="font-weight:600;font-size:16px;word-break:break-word">hebakhalidalmulla0@gmail.com</div></a>
+      <a href="mailto:heba.khalid.almulla0@gmail.com" style="display:block;padding:20px;border-radius:var(--r);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none" style-hover="background:var(--hero-line)"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:6px">Email</div><div style="font-weight:600;font-size:16px;word-break:break-word">heba.khalid.almulla0@gmail.com</div></a>
       <a href="https://linkedin.com/in/heba-almulla" target="_blank" rel="noopener" style="display:block;padding:20px;border-radius:var(--r);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none" style-hover="background:var(--hero-line)"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:6px">LinkedIn</div><div style="font-weight:600;font-size:16px">in/heba-almulla</div></a>
       <a href="https://github.com/Heba-Almulla" target="_blank" rel="noopener" style="display:block;padding:20px;border-radius:var(--r);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none" style-hover="background:var(--hero-line)"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent);margin-bottom:6px">GitHub</div><div style="font-weight:600;font-size:16px">Heba-Almulla</div></a>
     </div>
@@ -604,7 +607,15 @@ class Component extends DCLogic {
       text: 'Thank you for your dedication and hard work. Wishing you all the best and continued success in your future career!' }
   ];
 
+  goRec(i) { this.recAt = Date.now(); this.setState({ rec: i }); }
   componentDidMount() {
+    this.recAt = Date.now();
+    this.recTimer = setInterval(() => {
+      const sec = document.getElementById('recommendations');
+      const paused = document.hidden || (sec && (sec.matches(':hover') || sec.contains(document.activeElement)));
+      if (paused) { this.recAt = Date.now(); return; }
+      if (Date.now() - this.recAt >= 5000) { const n = this.recsList.length; this.recAt = Date.now(); this.setState(x => ({ rec: (x.rec + 1) % n })); }
+    }, 500);
     this.onKey = e => {
       if (e.key === 'Escape') this.setState({ active: null, cert: null });
       if (this.state.cert && e.key === 'ArrowRight') this.stepCert(1);
@@ -651,19 +662,22 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     window.removeEventListener('keydown', this.onKey);
+    clearInterval(this.recTimer);
     clearTimeout(this.countTimer); cancelAnimationFrame(this.countRaf);
     if (this.io) this.io.disconnect();
     if (this.mo) this.mo.disconnect();
     document.documentElement.classList.remove('rv-on');
   }
 
-  icon(name, size) {
+  skColors = {"Python": "#3776AB", "Machine Learning": "#7C3AED", "Deep Learning": "#9333EA", "NLP": "#DB2777", "RAG": "#E11D48", "Agentic AI": "#C026D3", "Generative AI": "#8B5CF6", "LangChain": "#1F8A70", "ChromaDB": "#F4592B", "SQL": "#0E7490", "PostgreSQL": "#336791", "SQL Server": "#CC2927", "Data Modeling": "#0D9488", "Data Pipelines": "#2563EB", "Apache Hadoop": "#D4A017", "Apache NiFi": "#728E9B", "Linux": "#C99700", "Power BI": "#E2A400", "DAX": "#B7791F", "Power Apps": "#742774", "Tableau": "#E97627", "Excel": "#217346", "FastAPI": "#009688", "GitHub": "#24292F", "Oracle Cloud": "#F80000"};
+  icon(name, size, color) {
     const def = this.skIcons[name]; if (!def) return null;
     const h = React.createElement;
     const base = { viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': 'true', focusable: 'false', style: { flex: 'none', display: 'block' } };
-    if (def[0] === 'f') return h('svg', { ...base, fill: 'currentColor' }, h('path', { d: def[1] }));
+    const c = color || 'currentColor';
+    if (def[0] === 'f') return h('svg', { ...base, fill: c }, h('path', { d: def[1] }));
     const camel = a => Object.fromEntries(Object.entries(a).map(([k, v]) => [k.replace(/-([a-z])/g, (m, c) => c.toUpperCase()), v]));
-    return h('svg', { ...base, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+    return h('svg', { ...base, fill: 'none', stroke: c, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
       ...def[1].map(([t, a], k) => h(t, { key: k, ...camel(a) })));
   }
 
@@ -710,7 +724,9 @@ class Component extends DCLogic {
     const skGroups = this.skillCats.map(c => {
       const items = this.skills.filter(x => x.cat === c.key).map(x => {
         const on = x.name === st.skSel;
-        return { name: x.name, icon: this.icon(x.name, 16), pick: () => this.setState({ skSel: x.name }), pressed: on ? 'true' : 'false',
+        const col = this.skColors[x.name] || 'var(--accent)';
+        const tile = React.createElement('span', { 'aria-hidden': 'true', style: { flex: 'none', width: 24, height: 24, borderRadius: 7, display: 'grid', placeItems: 'center', background: on ? '#ffffff' : 'color-mix(in oklab, ' + col + ' 14%, transparent)' } }, this.icon(x.name, 15, col));
+        return { name: x.name, icon: tile, pick: () => this.setState({ skSel: x.name }), pressed: on ? 'true' : 'false',
           border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--ink)' };
       });
       return { label: c.label, count: items.length, items };
@@ -729,13 +745,13 @@ class Component extends DCLogic {
       ...chip(st.cf === c.key), pick: () => this.setState({ cf: c.key, allCerts: false }) }));
     const catLabel = k => this.certCats.find(c => c.key === k).label;
     const LIMIT = 4;
-    const visCerts = (st.allCerts ? fc : fc.slice(0, LIMIT)).map(c => ({ ...c, items: c.items || [], logoEl: this.certLogo(c), catLabel: catLabel(c.cat), open: () => this.setState({ cert: c.id, active: null }) }));
+    const visCerts = (st.allCerts ? fc : fc.slice(0, LIMIT)).map(c => ({ ...c, items: c.items ? [c.items.length + ' certifications · open to see all'] : [], logoEl: this.certLogo(c), catLabel: catLabel(c.cat), open: () => this.setState({ cert: c.id, active: null }) }));
     const acRaw = this.certs.find(c => c.id === st.cert);
     const acIdx = acRaw ? fc.findIndex(c => c.id === acRaw.id) : -1;
 
     const recs = this.recsList.map((r, i) => {
       const on = i === st.rec;
-      return { ...r, pick: () => this.setState({ rec: i }), border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--bg)' : 'transparent',
+      return { ...r, pick: () => this.goRec(i), border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--bg)' : 'transparent',
         avBg: on ? 'var(--accent)' : 'var(--accent-soft)', avColor: on ? 'var(--on-accent)' : 'var(--accent-text)' };
     });
     const n = this.recsList.length;
@@ -772,8 +788,8 @@ class Component extends DCLogic {
       certSlots: this.certs.flatMap(c => (c.imgs || [{ id: c.id, cap: '' }]).map(im => ({ id: im.id, cap: im.cap, capDisp: im.cap ? 'block' : 'none', disp: c.id === st.cert ? 'block' : 'none' }))),
       certPrev: () => this.stepCert(-1), certNext: () => this.stepCert(1),
       recs, rec: this.recsList[st.rec],
-      recPrev: () => this.setState({ rec: (st.rec - 1 + n) % n }),
-      recNext: () => this.setState({ rec: (st.rec + 1) % n }),
+      recPrev: () => this.goRec((st.rec - 1 + n) % n),
+      recNext: () => this.goRec((st.rec + 1) % n),
       closeAll: () => this.setState({ active: null, cert: null }),
       stop: e => e.stopPropagation()
     };
