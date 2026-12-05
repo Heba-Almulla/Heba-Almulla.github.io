@@ -466,7 +466,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Executive&quot;,&quot;Modern&quot;,&quot;Midnight&quot;],&quot;default&quot;:&quot;Executive&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { menuOpen: false, pf: 'all', active: null, skCat: 'ai', skSel: 'RAG', cf: 'all', allCerts: false, cert: null, rec: 0 };
+  state = { menuOpen: false, pf: 'all', active: null, skCat: 'ai', skSel: 'Python', cf: 'all', allCerts: false, cert: null, rec: 0 };
 
   softSkillsList = [
     { name: 'Stakeholder communication', where: 'Savola Foods', how: 'Translated logistics stakeholders’ requirements into dashboard specifications and reporting insights.' },
@@ -1039,8 +1039,10 @@ class Component extends DCLogic {
     const skGroups = this.skillCats.map(c => {
       const items = this.skills.filter(x => x.cat === c.key).map(x => {
         const on = x.name === st.skSel;
-        const col = this.skColors[x.name] || 'var(--accent)';
-        const tile = React.createElement('span', { 'aria-hidden': 'true', style: { flex: 'none', width: 24, height: 24, borderRadius: 7, display: 'grid', placeItems: 'center', background: on ? '#ffffff' : 'color-mix(in oklab, ' + col + ' 14%, transparent)' } }, this.icon(x.name, 15, col));
+        const raw = this.skColors[x.name];
+        // soften the brand colour: blend 30% toward a calm slate so the icons read as colour, not neon
+        const col = raw ? '#' + [1, 3, 5].map(i => Math.round(parseInt(raw.slice(i, i + 2), 16) * 0.7 + [0x6b, 0x73, 0x85][(i - 1) / 2] * 0.3).toString(16).padStart(2, '0')).join('') : 'var(--accent)';
+        const tile = React.createElement('span', { 'aria-hidden': 'true', style: { flex: 'none', width: 24, height: 24, borderRadius: 7, display: 'grid', placeItems: 'center', background: on ? '#ffffff' : 'color-mix(in oklab, ' + col + ' 10%, transparent)' } }, this.icon(x.name, 15, col));
         return { name: x.name, icon: tile, pick: () => this.setState({ skSel: x.name }), pressed: on ? 'true' : 'false',
           border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--ink)' };
       });
