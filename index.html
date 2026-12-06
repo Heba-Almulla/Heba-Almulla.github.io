@@ -23,6 +23,30 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.ss{position:relative;height:250px;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.ss:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ss-f{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px}
+.ss-n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent-text)}
+.ss-hint{position:absolute;right:16px;top:20px;font-size:12px;color:var(--muted);transition:opacity .3s}
+.ss .h-tap,.ss .k-where{display:none}
+.ss-t{margin-top:auto;font-family:var(--fh);font-weight:var(--fhw);font-size:29px;line-height:1.1}
+.ss-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ss-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ss-tag i{flex:none;width:7px;height:7px;border-radius:50%}
+.ss-rv{position:absolute;left:0;right:0;bottom:0;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:18px 22px 22px;background:var(--hero-bg);color:var(--hero-ink);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ss-k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-accent)}
+.ss-how{font-size:15px;line-height:1.5}
+@media (hover:hover){.ss:hover .ss-rv{transform:none}.ss:hover .ss-hint{opacity:0}}
+.ss[aria-expanded="true"] .ss-rv{transform:none}.ss[aria-expanded="true"] .ss-hint{opacity:0}
+@media (max-width:640px){
+  .ss-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .ss{height:186px}.ss-f{padding:12px}.ss-n{font-size:11px}.ss-hint{right:10px;top:10px;font-size:11px}
+  .ss .h-hover,.ss .k-how{display:none}.ss .h-tap,.ss .k-where{display:inline}
+  .ss-t{font-size:18px}.ss-tags{gap:4px;margin-top:8px}.ss-tag{padding:0;background:none!important}.ss-tag .tx{display:none}.ss-tag i{width:8px;height:8px}
+  .ss-rv{top:0;padding:11px;gap:5px}.ss-k{font-size:10px;letter-spacing:.08em}.ss-how{font-size:12px;line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){.ss-rv{transition:none}}
 .dm .hb,.dm .sb{transform-box:fill-box;transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .dm .vb{transform-box:fill-box;transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .dm .ds{transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)}
@@ -229,24 +253,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px)">
     <div data-reveal style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px">04 — Professional skills</div>
     <h2 data-reveal style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-0.015em;margin:0 0 12px">How I work with people</h2>
-    <p data-reveal style="margin:0 0 36px;font-size:17px;color:var(--muted)">Flip a card to see where and how I built each skill.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px">
+    <p data-reveal style="margin:0 0 36px;font-size:17px;color:var(--muted)">Where and how I built each skill.</p>
+    <div class="ss-grid">
       <sc-for list="{{ softSkills }}" as="s" hint-placeholder-count="6">
-        <button data-reveal onClick="{{ s.flip }}" onMouseLeave="{{ s.leave }}" onMouseEnter="{{ s.enter }}" aria-pressed="{{ s.pressed }}" style="position:relative;height:260px;padding:0;border:0;background:transparent;perspective:1200px;text-align:left;font:inherit;color:inherit;cursor:pointer">
-          <span style="position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform 650ms cubic-bezier(.2,.8,.2,1);transform:rotateY({{ s.rot }}deg)">
-            <span style="position:absolute;inset:0;display:flex;flex-direction:column;padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);backface-visibility:hidden;-webkit-backface-visibility:hidden">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent-text)">{{ s.no }}</span>
-              <span style="margin-top:auto;font-family:var(--fh);font-weight:var(--fhw);font-size:30px;line-height:1.1">{{ s.name }}</span>
-              <span style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)"><span>{{ s.where }}</span><span style="font-weight:600;color:var(--accent-text);white-space:nowrap">Flip ↻</span></span>
-            </span>
-            <span style="position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:24px 22px;overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r);background:var(--hero-bg);color:var(--hero-ink);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden">
-              <span style="font-weight:700;font-size:17px;margin-bottom:8px">{{ s.name }}</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent)">Where</span>
-              <span style="font-size:15px;margin-bottom:10px">{{ s.where }}</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--hero-accent)">How</span>
-              <span style="font-size:15px;line-height:1.5">{{ s.how }}</span>
-            </span>
+        <button data-reveal class="ss" onClick="{{ s.flip }}" onMouseLeave="{{ s.leave }}" onMouseEnter="{{ s.enter }}" aria-expanded="{{ s.pressed }}">
+          <span class="ss-f">
+            <span class="ss-n">{{ s.no }}</span>
+            <span class="ss-hint"><span class="h-hover">Hover to see how ↑</span><span class="h-tap">Tap ↑</span></span>
+            <span class="ss-t">{{ s.name }}</span>
+            <span class="ss-tags">{{ s.tagsEl }}</span>
           </span>
+          <span class="ss-rv"><span class="ss-k"><span class="k-how">How</span><span class="k-where">{{ s.where }}</span></span><span class="ss-how">{{ s.how }}</span></span>
         </button>
       </sc-for>
     </div>
@@ -629,7 +646,8 @@ class Component extends DCLogic {
     if (open) this.flipT = setTimeout(() => this.setState({ flipped: {} }), 10000);
   }
   flipLeave(i) {
-    if (!(this.state.flipped || {})[i]) return;
+    // only a real mouse closes on leave; on phones a tap fires a quick "leave" right after it
+    if (!matchMedia('(hover: hover)').matches || !(this.state.flipped || {})[i]) return;
     clearTimeout(this.flipT);
     this.flipT = setTimeout(() => this.setState({ flipped: {} }), 700);
   }
@@ -1105,7 +1123,10 @@ class Component extends DCLogic {
       certCount: this.shownCerts().length,
       softSkills: this.softSkillsList.map((s, i) => {
         const f = !!(st.flipped || {})[i];
-        return { ...s, no: String(i + 1).padStart(2, '0'), rot: f ? 180 : 0, pressed: f ? 'true' : 'false',
+        const PC = { 'Savola Foods': '#5E9E2F', 'Emaar': '#2F7DB5', 'Saudi Digital Academy': '#7C5BD6', 'University of Jeddah': '#0F8A84' }, h = React.createElement;
+        const tagsEl = h(React.Fragment, null, ...s.where.split(' · ').map((pl, k) => { const c = PC[pl] || '#6b7385';
+          return h('span', { key: k, className: 'ss-tag', style: { background: `color-mix(in oklab, ${c} 12%, transparent)`, color: c } }, h('i', { style: { background: c } }), h('span', { className: 'tx' }, pl)); }));
+        return { ...s, tagsEl, no: String(i + 1).padStart(2, '0'), rot: f ? 180 : 0, pressed: f ? 'true' : 'false',
           flip: () => this.flipCard(i), leave: () => this.flipLeave(i), enter: () => clearTimeout(this.flipT) };
       }),
       projCount: this.projects.length,
