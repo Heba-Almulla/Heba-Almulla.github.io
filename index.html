@@ -23,6 +23,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
+.tagshine{background:linear-gradient(100deg,var(--hero-ink) 0%,var(--hero-ink) 32%,#d9dee8 40%,#9fd3ff 46%,#ffffff 50%,#9fd3ff 54%,#d9dee8 60%,var(--hero-ink) 68%,var(--hero-ink) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagShine 2.4s ease-in-out 1.4s 1 both}
+@keyframes tagShine{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.tagshine{animation:none;background:none;color:var(--hero-ink)}}
 .spark{position:relative;display:inline-block;white-space:nowrap;font-weight:600;background:linear-gradient(100deg,var(--hero-ink) 0%,var(--hero-ink) 35%,#ffe9a8 45%,#fff 50%,#c9b8ff 55%,var(--hero-ink) 65%,var(--hero-ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sparkShine 3.2s ease-in-out infinite}
 @keyframes sparkShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.spark{animation:none;color:#ffe9a8;background:none}}
@@ -140,7 +143,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
           <span style="flex:none;width:32px;height:1px;background:var(--hero-accent)"></span>Data Analyst &amp; BI Developer
         </div>
         <h1 style="font-family:var(--fh);font-weight:var(--fhw);font-size:clamp(56px,8.5vw,112px);line-height:0.98;letter-spacing:-0.02em;margin:0 0 24px"><span data-hero="2" style="display:block">Heba</span><span data-hero="3" style="display:block">Almulla</span></h1>
-        <p data-hero="4" style="font-size:clamp(21px,2.3vw,28px);line-height:1.35;max-width:22ch;margin:0 0 36px;color:var(--hero-ink);text-wrap:pretty">Connecting insights to possibilities.</p>
+        <p data-hero="4" style="font-size:clamp(21px,2.3vw,28px);line-height:1.35;max-width:22ch;margin:0 0 36px;color:var(--hero-ink);text-wrap:pretty"><span class="tagshine">Connecting insights to possibilities.</span></p>
         <div data-hero="5" style="display:flex;gap:14px;flex-wrap:wrap">
           <a href="#projects" style="display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600" style-hover="filter:brightness(1.08)">See my work</a>
           <a href="#contact" style="display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:var(--r);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none;font-weight:600" style-hover="background:var(--hero-line)">Get in touch</a>
