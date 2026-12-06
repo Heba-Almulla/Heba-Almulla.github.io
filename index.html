@@ -294,6 +294,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               <sc-for list="{{ j.skills }}" as="sk2" hint-placeholder-count="4"><span style="padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)">{{ sk2 }}</span></sc-for>
             </div>
+            <sc-if value="{{ j.hasCert }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ j.openCert }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent)">{{ j.certLogo }}Training certificate <span style="color:var(--accent-text)">↗</span></button>
+            </sc-if>
           </article>
         </div>
       </sc-for>
@@ -452,7 +455,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
           </div>
         </div>
       </sc-for>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px">
+      <div style="display:{{ ac.navDisp }};justify-content:space-between;align-items:center;gap:12px;margin-top:16px">
         <button onClick="{{ certPrev }}" style="padding:9px 14px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer">← Previous</button>
         <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)">{{ ac.pos }}</span>
         <button onClick="{{ certNext }}" style="padding:9px 14px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer">Next →</button>
@@ -569,7 +572,7 @@ class Component extends DCLogic {
   ];
 
   journey = [
-    { id: 'savola', type: 'Work experience', title: 'Business Intelligence Specialist', org: 'Savola Foods · Tamheer Program', loc: 'Jeddah', date: '11/2025 – 05/2026',
+    { id: 'savola', cert: 'savola-train', type: 'Work experience', title: 'Business Intelligence Specialist', org: 'Savola Foods · Tamheer Program', loc: 'Jeddah', date: '11/2025 – 05/2026',
       logo: 'assets/savola-logo.png', logoAlt: 'Savola Foods logo', color: 'oklch(0.72 0.15 135)',
       story: 'Worked within the Inbound Logistics team through the Tamheer program, bridging daily operations and technology: understood the full shipment lifecycle from initial processing through delivery, identified where data and automation could save time, and built tools for the team and its management.',
       stats: [{ v: '3', l: 'solutions delivered' }, { v: '3+ yrs', l: 'of shipment data modeled' }, { v: '7', l: 'months on the team' }],
@@ -585,11 +588,11 @@ class Component extends DCLogic {
 
   certLogos = {"oracle":{"d":"M16.412 4.412h-8.82a7.588 7.588 0 0 0-.008 15.176h8.828a7.588 7.588 0 0 0 0-15.176zm-.193 12.502H7.786a4.915 4.915 0 0 1 0-9.828h8.433a4.914 4.914 0 1 1 0 9.828z","fg":"#F80000","bg":"#ffffff"},"udacity":{"d":"M8 0L0 4.8v9.6C0 20.8 4.8 24 8.8 24c1.348 0 2.786-.362 4.1-1.088l6.303-3.633C21.687 18.155 24 15.64 24 11.2V.8L22.4 0 16 4v10.4c0 1.6-.3 2.898-.785 3.948-2.002-.257-5.615-1.597-5.615-7.15V.802zm0 1.76v9.44c0 5.342 3.346 7.9 6.313 8.597-1.618 1.99-4.025 2.603-5.512 2.603-2.4 0-7.2-1.6-7.2-8V5.6zm14.4.04v9.4c0 5.45-3.482 6.84-5.504 7.132.446-1.14.704-2.45.704-3.932V4.8z","fg":"#02B3E4","bg":"#ffffff"},"udemy":{"d":"M12 0L5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573zM5.81 10.148v8.144c0 1.85.589 3.243 1.741 4.234S10.177 24 11.973 24s3.269-.482 4.448-1.474c1.179-.991 1.768-2.439 1.768-4.314v-8.064h-3.242v7.85c0 2.036-1.509 3.055-2.948 3.055-1.428 0-2.947-.991-2.947-3.027v-7.878z","fg":"#A435F0","bg":"#ffffff"},"datacamp":{"d":"M12.946 18.151v-5.239L21.209 8.2 19.2 7.048l-6.254 3.567V5.36c0-.356-.192-.689-.5-.866L4.922.177a1.434 1.434 0 0 0-1.455.044 1.438 1.438 0 0 0-.676 1.224v14.777A1.44 1.44 0 0 0 4.92 17.49l6.032-3.44v4.683a1 1 0 0 0 .504.867l7.73 4.4 2.01-1.152-8.25-4.697zM10.953 5.938v5.814L4.785 15.27V2.4l6.168 3.539v-.001z","fg":"#03EF62","bg":"#05192D"},"snowflake":{"d":"M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864","fg":"#29B5E8","bg":"#ffffff"}};
 
-  certCats = [{ key: 'ai', label: 'AI & ML' }, { key: 'data', label: 'Data & BI' }, { key: 'other', label: 'Cloud & Industry' }];
+  certCats = [{ key: 'ai', label: 'AI & ML' }, { key: 'data', label: 'Data & BI' }, { key: 'other', label: 'Cloud' }];
 
   certs = [
     { id: 'sda-agentic', logo: [{ img: 'assets/sda-mark.png', w: 30 }, { img: 'assets/wcd-mark.png', w: 28, bg: '#0D1C2B' }], cat: 'ai', title: 'Agentic AI Bootcamp', issuer: 'Saudi Digital Academy · WeCloudData', date: '06/2026' },
-    { id: 'dc-snowflake', logo: [{ si: 'snowflake' }, { si: 'datacamp' }], cat: 'data', title: 'Snowflake ×2', issuer: 'DataCamp', date: '12/2026',
+    { id: 'dc-snowflake', logo: [{ si: 'snowflake' }, { si: 'datacamp' }], cat: 'data', title: 'Snowflake: Introduction & Architecture', issuer: 'DataCamp', date: '12/2026',
       items: ['Snowflake Architecture', 'Introduction to Snowflake'],
       imgs: [{ id: 'dc-snowflake', cap: 'Snowflake Architecture' }, { id: 'dc-snowflake-intro', cap: 'Introduction to Snowflake' }] },
     { id: 'dc-model', logo: { si: 'datacamp' }, cat: 'data', title: 'Data Modeling in Power BI', issuer: 'DataCamp', date: '' },
@@ -603,7 +606,7 @@ class Component extends DCLogic {
     { id: 'oracle-oci', logo: { si: 'oracle' }, cat: 'other', title: 'Oracle Certified Foundations Associate ×3', issuer: 'Oracle', date: '2025',
       items: ['Oracle Cloud Infrastructure 2025 – Certified Foundations Associate', 'Oracle Cloud Infrastructure 2025 – Certified AI Foundations Associate', 'Oracle Data Platform 2025 – Certified Foundations Associate'],
       imgs: [{ id: 'oracle-oci', cap: 'Oracle Cloud Infrastructure 2025 – Certified Foundations Associate' }, { id: 'oracle-ai', cap: 'Oracle Cloud Infrastructure 2025 – Certified AI Foundations Associate' }, { id: 'oracle-data', cap: 'Oracle Data Platform 2025 – Certified Foundations Associate' }] },
-    { id: 'savola-train', logo: { img: 'assets/savola-mark.png' }, cat: 'other', title: 'Savola Foods Training Certificate', issuer: 'Savola Foods', date: '' }
+    { id: 'savola-train', hidden: true, logo: { img: 'assets/savola-mark.png' }, cat: 'other', title: 'Savola Foods Training Certificate', issuer: 'Savola Foods', date: '' }
   ];
 
   recsList = [
@@ -1019,7 +1022,8 @@ class Component extends DCLogic {
     return this.demoRefs[kind];
   }
 
-  filteredCerts() { return this.state.cf === 'all' ? this.certs : this.certs.filter(c => c.cat === this.state.cf); }
+  shownCerts() { return this.certs.filter(c => !c.hidden); }
+  filteredCerts() { const all = this.shownCerts(); return this.state.cf === 'all' ? all : all.filter(c => c.cat === this.state.cf); }
   stepCert(d) {
     const list = this.filteredCerts();
     const i = list.findIndex(c => c.id === this.state.cert);
@@ -1057,11 +1061,12 @@ class Component extends DCLogic {
     const journey = this.journey.map(j => {
       const isOpen = !!(st.xpOpen || {})[j.id];
       return { ...j, points: j.points.map(pt => ({ t: pt.t, title: projById(pt.p).title, open: open(pt.p) })), open: isOpen, expanded: isOpen ? 'true' : 'false', chev: isOpen ? 180 : 0,
-        toggle: () => this.setState(x => ({ xpOpen: { ...(x.xpOpen || {}), [j.id]: !(x.xpOpen || {})[j.id] } })) };
+        toggle: () => this.setState(x => ({ xpOpen: { ...(x.xpOpen || {}), [j.id]: !(x.xpOpen || {})[j.id] } })),
+        hasCert: !!j.cert, openCert: () => this.setState({ cert: j.cert, active: null }), certLogo: j.cert ? this.certLogo(this.certs.find(c => c.id === j.cert)) : null };
     });
 
     const fc = this.filteredCerts();
-    const cFilters = [{ key: 'all', label: 'All' }, ...this.certCats].map(c => ({ label: c.label, count: c.key === 'all' ? this.certs.length : this.certs.filter(x => x.cat === c.key).length,
+    const cFilters = [{ key: 'all', label: 'All' }, ...this.certCats].map(c => ({ label: c.label, count: c.key === 'all' ? this.shownCerts().length : this.shownCerts().filter(x => x.cat === c.key).length,
       ...chip(st.cf === c.key), pick: () => this.setState({ cf: c.key, allCerts: false }) }));
     const catLabel = k => this.certCats.find(c => c.key === k).label;
     const LIMIT = 4;
@@ -1084,7 +1089,7 @@ class Component extends DCLogic {
       menuIcon: st.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menuOpen: !st.menuOpen }),
       closeMenu: () => this.setState({ menuOpen: false }),
-      certCount: this.certs.length,
+      certCount: this.shownCerts().length,
       softSkills: this.softSkillsList.map((s, i) => {
         const f = !!(st.flipped || {})[i];
         return { ...s, no: String(i + 1).padStart(2, '0'), rot: f ? 180 : 0, pressed: f ? 'true' : 'false',
@@ -1104,7 +1109,7 @@ class Component extends DCLogic {
       certToggleLabel: st.allCerts ? 'Show fewer' : 'Show all ' + fc.length + ' certificates',
       toggleCerts: () => this.setState({ allCerts: !st.allCerts }),
       hasCert: !!acRaw,
-      ac: acRaw ? { ...acRaw, catLabel: catLabel(acRaw.cat), pos: (acIdx + 1) + ' / ' + fc.length, multi: !!(acRaw.imgs && acRaw.imgs.length > 1), multiNote: acRaw.imgs ? acRaw.imgs.length + ' certificates — scroll down to see all of them.' : '' } : {},
+      ac: acRaw ? { ...acRaw, catLabel: acRaw.hidden ? 'Industry training' : catLabel(acRaw.cat), navDisp: acRaw.hidden ? 'none' : 'flex', pos: (acIdx + 1) + ' / ' + fc.length, multi: !!(acRaw.imgs && acRaw.imgs.length > 1), multiNote: acRaw.imgs ? acRaw.imgs.length + ' certificates — scroll down to see all of them.' : '' } : {},
       certSlots: this.certs.flatMap(c => (c.imgs || [{ id: c.id, cap: '' }]).map(im => ({ id: im.id, cap: im.cap, capDisp: im.cap ? 'block' : 'none', disp: c.id === st.cert ? 'block' : 'none' }))),
       certPrev: () => this.stepCert(-1), certNext: () => this.stepCert(1),
       recs, rec: this.recsList[st.rec],
