@@ -23,13 +23,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-wave]{animation:none!important}}
 [data-navtoggle]{display:none}
-.hstrip{position:relative;z-index:1;overflow:hidden;padding:14px 0 18px;border-top:1px solid var(--hero-line);-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.hstrip .run{display:flex;gap:10px;width:max-content;animation:hslide 70s linear infinite}
-.hstrip:hover .run{animation-play-state:paused}
-@keyframes hslide{to{transform:translateX(-50%)}}
-.hsc{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;border:1px solid var(--hero-line);background:oklch(0.97 0.008 85 / 0.06);color:var(--hero-ink);font-size:14px;white-space:nowrap}
-.hsc .ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:oklch(0.97 0.008 85 / 0.92)}
-@media (prefers-reduced-motion:reduce){.hstrip .run{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 16px}}
 .ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 .ss{position:relative;height:250px;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .ss:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -141,7 +134,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       <div style="padding:22px 20px 0 0"><div data-count="2" style="font-family:var(--fh);font-weight:var(--fhw);font-size:40px;line-height:1;font-variant-numeric:tabular-nums">2</div><div style="font-size:14px;color:var(--hero-muted);margin-top:6px">Industry experience, Emaar &amp; Savola</div></div>
     </div>
   </div>
-  {{ skillStrip }}
 </header>
 
 <section id="about" style="scroll-margin-top:64px">
@@ -745,22 +737,14 @@ class Component extends DCLogic {
     return tile(L.bg || 'var(--accent-soft)', h('span', { style: { fontFamily: L.serif ? "Georgia,'Times New Roman',serif" : "'JetBrains Mono',monospace", fontWeight: L.serif ? 700 : 600, fontSize: L.serif ? 20 : txt.length > 2 ? 10.5 : 15, letterSpacing: '0.02em', color: L.fg || 'var(--accent-text)' } }, txt));
   }
 
-  skillStrip() {
-    const h = React.createElement;
-    const order = ['Power BI', 'Python', 'SQL', 'Excel', 'Power Apps', 'DAX', 'Data Modeling', 'Apache Hadoop', 'Apache NiFi', 'PostgreSQL', 'SQL Server', 'Tableau', 'Machine Learning', 'Deep Learning', 'NLP', 'RAG', 'LangChain', 'Agentic AI', 'Generative AI', 'ChromaDB', 'FastAPI', 'Linux', 'GitHub', 'Oracle Cloud', 'Data Pipelines'].filter(n => this.skIcons[n]);
-    const soft = raw => raw ? '#' + [1, 3, 5].map(i => Math.round(parseInt(raw.slice(i, i + 2), 16) * 0.7 + [0x6b, 0x73, 0x85][(i - 1) / 2] * 0.3).toString(16).padStart(2, '0')).join('') : 'var(--accent)';
-    const pill = (n, k, dup) => h('span', { key: k, className: 'hsc', 'aria-hidden': dup ? 'true' : undefined }, h('span', { className: 'ic' }, this.icon(n, 16, soft(this.skColors[n]))), n);
-    return h('div', { className: 'hstrip', 'data-hero': '6', role: 'list', 'aria-label': 'Tools I work with' },
-      h('div', { className: 'run' }, ...order.map((n, k) => pill(n, 'a' + k, false)), ...order.map((n, k) => pill(n, 'b' + k, true))));
-  }
   waves() {
     const h = React.createElement;
-    const path = a => { let d = `M0 40 Q360 ${40 - a} 720 40`; for (let x = 1440; x <= 2880; x += 720) d += ` T${x} 40`; return d + ' V120 H0 Z'; };
+    const path = a => { let d = `M0 40 Q180 ${40 - a} 360 40`; for (let x = 720; x <= 2880; x += 360) d += ` T${x} 40`; return d + ' V120 H0 Z'; };
     const layer = (k, a, op, dur, height, rev) => h('div', { key: k, 'data-wave': '', style: { position: 'absolute', left: 0, bottom: 0, width: '200%', height, animation: `wave ${dur}s linear infinite${rev ? ' reverse' : ''}` } },
       h('svg', { viewBox: '0 0 2880 120', preserveAspectRatio: 'none', width: '100%', height: '100%', style: { display: 'block' } },
         h('path', { d: path(a), fill: 'var(--hero-ink)', fillOpacity: op })));
     return h('div', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' } },
-      layer('w1', 14, 0.045, 56, '68%', false), layer('w2', 18, 0.055, 42, '50%', true), layer('w3', 12, 0.07, 30, '32%', false));
+      layer('w1', 26, 0.045, 40, '68%', false), layer('w2', 34, 0.055, 28, '50%', true), layer('w3', 22, 0.07, 19, '32%', false));
   }
 
   buildDemo(kind, svg) {
@@ -1147,7 +1131,6 @@ class Component extends DCLogic {
       }),
       projCount: this.projects.length,
       waves: this.waves(),
-      skillStrip: this.skillStrip(),
       pFilters, visProjects,
       hasProject: !!apRaw,
       apWidth: apRaw && apRaw.video ? '1040px' : '760px',
