@@ -1101,7 +1101,7 @@ class Component extends DCLogic {
     const projLinks = ids => ids.map(id => ({ title: projById(id).title, open: open(id) }));
     const chip = on => ({ border: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--accent)' : 'transparent', color: on ? 'var(--on-accent)' : 'var(--ink)' });
 
-    const pFilters = [['all', 'All'], ['ai', 'AI & ML'], ['bi', 'BI & Apps'], ['de', 'Data Engineering']].map(([k, label]) => ({ label, ...chip(st.pf === k), pick: () => this.setState({ pf: k }) }));
+    const pFilters = [['all', 'All'], ['ai', 'AI & ML'], ['bi', 'Power BI & Apps'], ['de', 'Data Engineering']].map(([k, label]) => ({ label, ...chip(st.pf === k), pick: () => this.setState({ pf: k }) }));
     const visProjects = this.projects.filter(p => st.pf === 'all' || p.f === st.pf).map(p => ({ ...p, hasVideo: !!p.video, hasRepo: !!p.repo, repo: p.repo || '', hasShot: !p.noShot, isSensitive: !!p.sensitive, sensTag: !!p.sensitive && !p.demo, hasDemo: !!p.demo, noDemo: !p.demo, demoTag: p.demoTag || '', tagPos: p.demoTop ? 'top:8px' : 'bottom:8px', tagDisp: p.demoTag ? 'inline' : 'none',
       demoEl: p.demo ? React.createElement('svg', { className: 'dm', viewBox: '0 0 640 360', role: 'img', 'aria-label': p.demoLabel, ref: this.demoRef(p.demo), style: { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' } }) : null, hasAward: !!p.award, stack3: p.stack.slice(0, 3), open: open(p.id) }));
     const apRaw = projById(st.active);
