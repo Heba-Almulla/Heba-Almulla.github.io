@@ -841,16 +841,15 @@ class Component extends DCLogic {
       s += `<rect x="${x}" y="104" width="107" height="96" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(x + 28, 110, 52, 4, '#5b6573');
       for (let k = 0; k < 8; k++) s += sk(x + 6, 120 + k * 9, 22, 3.2) + `<rect class="hb" x="${x + 32}" y="${119 + k * 9}" width="70" height="6" fill="${cols[c]}"/>`;
     }
-    // slicers, labelled like the real report: 0 dropdown, 1 items, 2 operation unit, 3 year, 4 payment status
+    // slicers: 0 items, 1 operation unit, 2 year, 3 payment status
     const SX = 568, SW = 64;
-    const box = (k, h, label) => `<rect x="${SX}" y="${104 + k * 50}" width="${SW}" height="${h}" rx="6" fill="#fff" stroke="#d3dce8"/>` + (label ? txt(SX + SW / 2, 112 + k * 50, label, 7.5, "text-anchor='middle' font-weight='600' fill='#333'") : '');
+    const box = (k, h, label) => `<rect x="${SX}" y="${104 + k * 62}" width="${SW}" height="${h}" rx="6" fill="#fff" stroke="#d3dce8"/>` + (label ? txt(SX + SW / 2, 114 + k * 62, label, 7.5, "text-anchor='middle' font-weight='600' fill='#333'") : '');
     const drop = (y) => `<rect x="${SX + 6}" y="${y}" width="${SW - 12}" height="13" rx="2" fill="#fff" stroke="#b9c2cf"/>` + txt(SX + 10, y + 9.5, 'All', 7, "fill='#444'") + `<path d="M${SX + SW - 14} ${y + 5}l3 3 3-3" fill="none" stroke="#666" stroke-width="1"/>`;
     const btn = (cls, x, y, w, h, l) => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#fff" stroke="#9aa6b5"/>` + txt(x + w / 2, y + h - 2.4, l, 6.4, "text-anchor='middle' fill='#222'") + `</g>`;
-    s += box(0, 44, '') + drop(119);
-    s += box(1, 44, 'Items') + drop(171);
-    s += box(2, 44, 'Operation Unit') + btn('ou', SX + 6, 222, 25, 18, 'AIC') + btn('ou', SX + 33, 222, 25, 18, 'IFI');
-    s += box(3, 44, 'Year') + ['2024', '2025', '2026'].map((l, i) => btn('yb', SX + 8, 266 + i * 10.5, SW - 16, 9, l)).join('');
-    s += box(4, 46, 'Payment Status') + ['Not Paid', 'Paid', 'Under Process'].map((l, i) => btn('pb', SX + 8, 316 + i * 10.5, SW - 16, 9, l)).join('');
+    s += box(0, 54, 'Items') + drop(126);
+    s += box(1, 54, 'Operation Unit') + btn('ou', SX + 6, 186, 25, 18, 'AIC') + btn('ou', SX + 33, 186, 25, 18, 'IFI');
+    s += box(2, 54, 'Year') + ['2024', '2025', '2026'].map((l, i) => btn('yb', SX + 8, 244 + i * 10.5, SW - 16, 9, l)).join('');
+    s += box(3, 58, 'Payment Status') + ['Not Paid', 'Paid', 'Under Process'].map((l, i) => btn('pb', SX + 8, 306 + i * 12, SW - 16, 10, l)).join('');
     // donut
     s += `<rect x="20" y="206" width="104" height="142" rx="8" fill="#fff" stroke="#d3dce8"/>` + sk(36, 213, 70, 4, '#5b6573');
     ['#3ED05A', '#D9343F', '#E66A2C'].forEach(c => { s += `<circle class="ds" cx="72" cy="282" r="30" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="0 999" transform="rotate(-90 72 282)"/>`; });
@@ -882,7 +881,7 @@ class Component extends DCLogic {
     function zero() { hb.concat(sb).forEach(el => scaleX(el, 0)); vb.forEach(el => scaleY(el, 0)); ds.forEach(el => el.style.strokeDasharray = `0 ${C}`); }
     const reset = () => { pick(yb, -1); pick(pb, -1); $(svg, '.tip').style.opacity = 0; setData(0); };
     zero(); requestAnimationFrame(() => requestAnimationFrame(reset));
-    return player(svg, 13, [[0, 470, 70], [0.8, 470, 70], [1.8, 600, 281], [2.6, 600, 281], [3.6, 163, 282], [5.4, 163, 282], [6.4, 600, 331], [7.4, 600, 331], [8.4, 380, 150], [9.6, 380, 150], [10.6, 600, 281], [11.4, 600, 281], [12.4, 470, 70], [13, 470, 70]],
+    return player(svg, 13, [[0, 470, 70], [0.8, 470, 70], [1.8, 600, 259], [2.6, 600, 259], [3.6, 163, 282], [5.4, 163, 282], [6.4, 600, 323], [7.4, 600, 323], [8.4, 380, 150], [9.6, 380, 150], [10.6, 600, 259], [11.4, 600, 259], [12.4, 470, 70], [13, 470, 70]],
       [[1.85, 'click'], [1.95, () => { pick(yb, 1); setData(1); }], [3.7, () => $(svg, '.tip').style.opacity = 1], [5.4, () => $(svg, '.tip').style.opacity = 0],
        [6.45, 'click'], [6.55, () => { pick(pb, 1); setData(2); }], [10.65, 'click'], [10.75, () => { pick(yb, -1); pick(pb, -1); setData(0); }]], reset);
   }
