@@ -689,7 +689,20 @@ class Component extends DCLogic {
       if (this.state.cert && e.key === 'ArrowLeft') this.stepCert(-1);
     };
     window.addEventListener('keydown', this.onKey);
-    if (location.hostname === 'heba-almulla.github.io' && !document.querySelector('script[data-goatcounter]')) {
+    const gcToggle = () => { try {
+      const tag = location.hash === '#not-me' ? 't' : location.hash === '#count-me' ? 'f' : '';
+      if (!tag) return;
+      tag === 't' ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc');
+      history.replaceState(null, '', location.pathname + location.search);
+      const note = document.createElement('div');
+      note.textContent = tag === 't' ? 'Visits from this browser won’t be counted.' : 'Visits from this browser will be counted again.';
+      note.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:10px;background:#16243a;color:#fff;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+      document.body.appendChild(note); setTimeout(() => note.remove(), 4000);
+    } catch (e) {} };
+    gcToggle(); window.addEventListener('hashchange', gcToggle);
+    let gcSkip = false;
+    try { gcSkip = localStorage.getItem('skipgc') === 't'; } catch (e) {}
+    if (!gcSkip && location.hostname === 'heba-almulla.github.io' && !document.querySelector('script[data-goatcounter]')) {
       const gc = document.createElement('script');
       gc.async = true;
       gc.src = 'https://gc.zgo.at/count.js';
