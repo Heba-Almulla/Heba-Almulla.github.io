@@ -448,7 +448,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       <sc-if value="{{ ap.hasVideo }}" hint-placeholder-val="{{ false }}">
         <div style="margin-bottom:26px">
           <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:8px">Product walkthrough</div>
-          <video src="{{ ap.video }}" poster="{{ ap.poster }}" controls playsInline preload="metadata" style="display:block;width:100%;aspect-ratio:1280/756;border-radius:var(--r);border:1px solid var(--line);background:var(--accent-soft)"></video>
+          <video src="{{ ap.video }}" poster="{{ ap.poster }}" controls="{{ true }}" playsInline="{{ true }}" preload="metadata" style="display:block;width:100%;aspect-ratio:1280/756;border-radius:var(--r);border:1px solid var(--line);background:var(--accent-soft)"></video>
           <div style="margin-top:8px;font-size:13px;color:var(--muted)">Quick Demo → full GTM strategy → Competitive Gaps tool → Ask AuraGTM chatbot.</div>
         </div>
       </sc-if>
