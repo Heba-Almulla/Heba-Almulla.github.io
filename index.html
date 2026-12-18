@@ -473,6 +473,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
           <div style="margin-top:8px;font-size:13px;color:var(--muted)">Quick Demo → full GTM strategy → Competitive Gaps tool → Ask AuraGTM chatbot.</div>
         </div>
       </sc-if>
+      <sc-if value="{{ ap.hasSheet }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-bottom:26px">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:8px">Research poster</div>
+          <a href="{{ ap.sheet }}" target="_blank" rel="noopener" style="display:block"><img src="{{ ap.sheet }}" alt="OBSER research poster" loading="lazy" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)"></a>
+          <div style="margin-top:8px;font-size:13px;color:var(--muted)">Tap the poster to open it full size.</div>
+        </div>
+      </sc-if>
       <div style="display:grid;gap:22px">
         <div><div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:6px">Challenge</div><p style="margin:0;font-size:17px;line-height:1.6">{{ ap.challenge }}</p></div>
         <div><div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:8px">Approach</div>
@@ -578,7 +585,7 @@ class Component extends DCLogic {
       approach: ['Worked with Apache Hadoop HDFS in a Linux environment to manage and monitor distributed data storage.', 'Retrieved data from KAEC’s SOAP web service, then transferred and stored it in Hadoop HDFS.', 'Installed and explored Apache NiFi to understand its data ingestion and flow management capabilities in preparation for future pipeline implementation.'],
       outcome: 'Successfully retrieved data from KAEC’s SOAP web service and stored it in Hadoop HDFS, gaining practical exposure to distributed data storage and exploring Apache NiFi as a foundation for future data pipeline development.',
       stack: ['Apache Hadoop', 'HDFS', 'SOAP', 'Linux', 'Apache NiFi'] },
-    { id: 'obser', f: 'ai', cat: 'Deep Learning · NLP', title: 'OBSER', org: 'University of Jeddah', date: '01/2024 – 12/2024', role: 'Graduation project', award: true,
+    { id: 'obser', f: 'ai', sheet: 'assets/obser-poster.jpg', cat: 'Deep Learning · NLP', title: 'OBSER', org: 'University of Jeddah', date: '01/2024 – 12/2024', role: 'Graduation project', award: true,
       summary: 'A deep learning system for bidirectional translation between Arabic text and Braille.',
       challenge: 'Arabic reading materials are not always accessible to visually impaired readers, particularly when content is unavailable in Braille.',
       approach: ['Collected, processed, and prepared Arabic text and Braille datasets for model development.', 'Developed a deep learning system supporting bidirectional translation between Arabic text and Braille.', 'Worked on both translation directions to make Arabic content more accessible.'],
@@ -1198,7 +1205,7 @@ class Component extends DCLogic {
       pFilters, visProjects,
       hasProject: !!apRaw,
       apWidth: apRaw && apRaw.video ? '1040px' : '760px',
-      ap: apRaw ? { ...apRaw, hasAward: !!apRaw.award, hasRepo: !!apRaw.repo, repo: apRaw.repo || '', hasVideo: !!apRaw.video, video: apRaw.video || '', poster: apRaw.poster || '', hasLive: !!apRaw.live, live: apRaw.live || '', liveLabel: apRaw.liveLabel || 'Visit live site' } : { approach: [], stack: [] },
+      ap: apRaw ? { ...apRaw, hasAward: !!apRaw.award, hasRepo: !!apRaw.repo, repo: apRaw.repo || '', hasVideo: !!apRaw.video, video: apRaw.video || '', hasSheet: !!apRaw.sheet, sheet: apRaw.sheet || '', poster: apRaw.poster || '', hasLive: !!apRaw.live, live: apRaw.live || '', liveLabel: apRaw.liveLabel || 'Visit live site' } : { approach: [], stack: [] },
       skGroups, sk,
       journey, eduIcon: this.icon('_edu', 26),
       openObser: open('obser'),
